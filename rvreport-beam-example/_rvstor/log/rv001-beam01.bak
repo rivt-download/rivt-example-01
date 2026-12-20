@@ -1,0 +1,222 @@
+#! python3
+"""This is a rivt report example with a single rivt file. It is used in the
+tutorial at https://www.rivt.info (ctrl+click to navigate links).
+
+Examples with more components can be downloaded from openModels.engineering. T
+
+rivt-example-02 (multiple files in report)
+    In addition to Example 1 this also convers, handbooks, scripts.
+
+rivt-example-03 (use handbook to build report)
+    In addition to Example 1 this also convers, handbooks, scripts.
+
+rivt-example-04 (use tools to supplement report)
+    In addition to Example 1 this also convers, handbooks, scripts.
+
+This example illustrates:
+
+    - rv.R(), rv.I(), rv.V(), rv.D() APIs (Run, Insert, Values, Docs)
+    - Inline comments
+    - Footnotes
+    - Navigation and runtime cells (inserted with Ctrl-Alt-C)
+    - Url links
+    - Help file links [ .help/helptoc.md ]
+    - Image commands
+    - Line and block tags
+    - Table commands
+    - Equation definitions and assignments
+    - Functions
+    - Metadata and Publishing
+"""
+
+import rivtlib.rvapi as rv
+
+# defaults are shown - comment settings are only needed if changed
+# rv set_width = 80  ; character width of text output (80)
+# rv no_tag = true ; if false, the API type is added to section number (true)
+# rv private = true ; if false, default section heading changed to public (private)
+
+# %% rv.I("""Summary and Loads
+rv.I("""Summary and Loads
+
+    The following example file calculates and publishes the maximum stress and
+    deflection in a simply supported, uniformly loaded beam using E-B theory
+    _[#]. Its purpose it to illustrate the use of some of the most common 
+    *rivt markup* functions, assignments, commands and tags.  
+
+    The file may be formatted as a text, PDF or HTML doc by changing the type
+    parameter in the Doc API - rv.D() at the end of each rivt file. 
+
+    Dead and live loads effects are taken from ASCE 7-05 _[#]
+
+    _[[TABLE]]  Load Effects 
+    ============= ================================================
+    Equation No.    Load Combination
+    ============= ================================================
+    16-1           1.4(D+F)
+    16-2           1.2(D+F+T) + 1.6(L+H) + 0.5(Lr or S or R)
+    16-3           1.2(D+F+T) + 1.6(Lr or S or R) + (f1L or 0.8W)
+    ============= ================================================
+    _[[END]]
+""")
+
+# %% rv.V("""Loads and Geometry
+rv.V("""Loads and Geometry 
+    
+    Value definitions are formatted as a table. The parameters include formatted
+    units 1 and 2 and a description (second unit may be omitted with --). The
+    line tag [T] labels and numbers the table.
+    
+    Define Unit Loads _[T]
+    D_1 ==: 3.8 * lbf_ft2 | lbf_ft2, kPA, 2 | joists DL         
+    D_2 ==: 2.1 * lbf_ft2 | lbf_ft2, kPA, 2 | plywood DL          
+    D_3 ==: 10.0 * lbf_ft2 | lbf_ft2, kPA, 2 | partitions DL       
+    D_4 ==: 2 * 1.5 * kip_ft | kip_ft, kN_m, 2 | fixed machinery DL
+    L_1 ==: 40 * lbf_ft2 | lbf_ft2, kPA, 2 | ASCE7-O5 LL
+    b_1 ==: 10 * inch | inch, mm, 2 | beam width
+    h_1 ==: 18 * inch | inch, mm, 2 | beam depth
+    E_1 ==: 29000 * kip_in2 | kip_in2, MPA, 2 | modulus of elasticity
+    Fb_1 ==: 20000 * lbf_in2 | lbf_in2, MPA, 2 | allowable stress   
+    
+    The |VALTABLE| command reads variable values from a file in the rvsrc/data
+    folder. The coomand parameters are the table title, followed by the max
+    column width which wraps the variable descriptions read from the file. 
+
+    | VALTABLE | beam1.csv | Beam Geometry, 40
+
+    The |IMAGE| command reads an image file in the rvsrc/image folder. The
+    command parameters are the image title, followed by the size as a percent of
+    the page column width, the `num` or `non` switch that numbers the image, and
+    the date lable or `nod` switch which adds a date stamp to the image
+    (generally used for web screen shots).
+
+    | IMAGE | beam1.png | Beam Diagram, 60, num, nod
+
+    Value assignments are equations with formatting parameters similar to
+    definitions. The [C] tag bolds and centers the label line.
+
+    Uniform Distributed Loads _[C]
+    dl_1 <=: 1.2 * (spc_1 * (D_1 + D_2 + D_3) + D_4) | kip_ft, kN_m, 2 | Dead load [ASCE7-05 2.3.2]
+
+    ll_1 <=: 1.6 * spc_1 * L_1 | kip_ft, kN_m, 2 | Live load [ASCE7-05 2.3.2]
+    
+    omega_1 <=: dl_1 + ll_1 | kip_ft, kN_m, 2 | Total load [ASCE7-05 2.3.2]
+    
+    """)
+
+# %% rv.R("""Beam Functions
+rv.R("""Beam Functions 
+
+    ## Indented comments with double hashes will not appear in the doc
+    ## A summary of commands in the help file is at .help/commands.md#Table
+   
+    The rv.R() API processes scripts and functions. Short scripts and functions
+    can be defined in the rivt file. Longer programs are read from files in
+    rvsrc/scripts. The following command imports functions from a file that
+    calculate section properties, moments and deflections. 
+
+    ## For help right click on .help/commands.md#functions and select file under cursor
+    | FUNCTIONS | sectprop.py | Beam functions
+
+    """)
+
+# %% rv.V("""Beam Response
+rv.V("""Beam Response
+
+    The function assignment evaluates the function using previously defined
+    arguments.
+
+    section_1 :=: rectsect(b_1, h_1) | in3, cm3, 2 | rectangle - S (sectprop.py)
+
+    inertia_1 :=: rectinertia(b_1, h_1) | in4, cm4, 1 | rectangle - I (sectprop.py)
+
+    ## The | IMAGE2 | command places two images side by side.
+    
+    | IMAGE2 | ss-beam2.png, ss-beam1.png | Moment diagram, Deflection diagram, 46, 54, num, num
+
+    The line tag [M] formats the symbolic math equation using utf-8 text. The
+    equal sign does not evaluate anything.
+    
+    σ1 = M1 / S1 _[M]  
+
+    The following equations evaluate moments and stress, compare values and
+    calculate the midspan deflection using a function.
+
+    Maximum bending stress formula _[B]
+    m_1 <=: omega_1 * spn_1**2 / 8 | ftkips, mkN, 2 | Mid-span UDL moment 
+    
+    fb_1 <=: m_1 / section_1 | lbf_in2, MPA, 1 | Bending stress 
+
+    fb_1 < Fb_1 | kip_in2, 2, OK, >>> NOT OK | Stress ratio 
+
+    delta_1 :=: midspan_delta(spn_1, omega_1, E_1, inertia_1) | inch, mm, 2 | mid-span deflection (sectprop.py)
+
+    The [[ENDNOTES]] block tag is inserted at the end of a file before rv.D().
+    Entries are separated by a blank line and assigned in order of occurence in
+    the file above.
+
+    _[[ENDNOTES]]
+    "Euler–Bernoulli beam theory", Wikipedia, Wikimedia Foundation. [Online].
+    https://en.wikipedia.org/wiki/Euler_Bernoulli_beam_theory. 
+    [Accessed: Jun. 15, 2026].
+
+    ASCE/SEI 7-05, Minimum Design Loads for Buildings and Other Structures,
+    American Society of Civil Engineers, 2005.
+    _[[END]]]
+    
+    """)
+
+# %% rv.D("""Publish Doc
+rv.D("""Publish Doc 
+    
+     The rv.D() Doc API is included at the end of a rivt file. It includes the
+    |PUBLISH| command which specifies the publication type as txt or text, pdf
+    or html. Files are written to sub-folders of the _published folder. 
+    
+    A text version of the doc or report is always written to the rivt- project
+    and _rvpublic- folders as a README.txt file - displayed and searchable on
+    the first page of a GitHub repo.
+    
+    | PUBLISH | Example 1 - rivt Doc | html
+    
+    The [[METADATA]] block provides file and formatting data.  Parameters are
+    separated with semi-colons and options with commas.
+
+    _[[METADATA]] 
+    [doc]
+    ;----------------------- file metadata
+    authors = R Holland
+    version = 1.0.0a17
+    repo = https://github.com/rivt-info/rivt-example-01
+    cloud = https://github.com/rivt-info/rivt-example-01
+    license = https://opensource.org/license/mit/
+    [layout]
+    ;----------------------- TOC levels
+    ;----- 1: doc and division titles   2: add section labels
+    toc_level = 2
+    ;----------------------- cover and runner page labels and logos
+    ;----- add logo files to rvsrc/img folder, size is % page width
+    subtitle =  UDL Beam
+    copyright = --
+    client = Single Doc Report
+    coverpage = true
+    coverlogo_size = 30
+    coverlogo = logo1.png
+    runninglogo = logo2.png
+    runninglogo_size = 150
+    runninglabel = rivt
+    project_ref = proj. 0001
+    ;------------------------ PDF settings
+    ;----- colors: black, gray, red, blue, green, brown, maroon, olive, cyan
+    pdf_link_color = brown
+    pdf_link_underline = false
+    pdf_pagesize = letter ; letter, legal, A4    
+    pdf_margins = 1in, 1in, 1in, 1in ; top, right, bottom, left
+    pdf_page = false ; if true, start sections on new page 
+    [process]
+    ;-----------------------------------------
+    doc_verbose = true; if false minmize output during doc processing
+    auto_cfg = true; if false, config files are not overwritten by rivt
+    _[[END]]    
+    
+    """)

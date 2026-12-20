@@ -1,0 +1,19 @@
+_[[END]]
+-------------- 
+
+The _[[END]] tag terminates a block.
+
+```
+Syntax:
+	_[[END]] optional label 
+```
+
+
+```
+Example:
+   _[[BLCK_TAG]]
+   
+   some text   
+	
+   _[[END]] end of block
+```

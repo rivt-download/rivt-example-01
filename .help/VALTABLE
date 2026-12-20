@@ -1,0 +1,32 @@
+VALTABLE
+---------------
+
+The VALTABLE command imports and defines values from a *csv* or *xls* file. 
+The file format is:
+
+    var, value, unit1, unit2, decimal, label
+
+Paths are relative to the rivt file. Two path aliases are provided. 
+
+*rvsrc = rvsrc/data/
+*rvstor = _rvstor/data/
+
+The title parameter is the table title.The *rows* parameter specifies the rows to import. 
+The *num* parameter specifies whether to assign a table number to the values table.  A double 
+hyphen omits a parameter. 
+
+```
+Syntax:
+	| VALTABLE | relative path | title, startrow:endrow, *num*
+
+Example:
+	If read from the rvsrc folder:
+	| VALTABLE | *rvsrc/newvals.csv | Beam Properties, 1:10, num
+	
+	If read from the stored folder where calculated values are written:
+	| VALTABLE | *rvstor/v101-2.csv | Beam Properties, 1:10, num
+```
+
+| API Scope | File Types | Doc Types |
+| :--- | :---: | :---: |
+| rv.V() | .csv, .xls | txt, PDF, HTML | 

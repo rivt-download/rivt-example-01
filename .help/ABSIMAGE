@@ -1,0 +1,21 @@
+ABSIMAGE
+-----------------
+
+The | ABSIMAGE | command reads a PNG or JPEG file and centers it in the **doc**. The 
+scale parameter is a decimal fraction of the page width. The *num* keyword assigns 
+a figure number. The time parameter specifies a time stamp.  A double hyphen is used to 
+omit a parameter.
+
+The file path is the operating system absolute path.
+
+```
+    Syntax:
+        | ABSIMAGE | absolute path | caption, scale, *num*, date
+
+    Example:
+        | ABSIMAGE | /folder/file1.png | Map, 0.5, num, 11-12-2026 
+```
+		
+| API Scope | File Types | Doc Types |
+| :--- | :---: | :---: |
+| rv.T() | PNG, JPG | PDF, HTML |

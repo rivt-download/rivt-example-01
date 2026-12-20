@@ -1,0 +1,253 @@
+/* overrides */
+
+img.align-center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    display: block;
+}
+
+
+html {
+    --pst-font-family-base: DejaVuSans, var(--pst-font-family-base-system);
+    --pst-font-family-heading: DejaVuSans, var(--pst-font-family-base-system);
+    --pst-font-family-monospace: DejaVuSansMono, var(--pst-font-family-monospace-system);
+    --pst-font-weight-heading: normal;
+    --pst-font-weight-base: normal;
+    --pst-font-size-base: 16px;
+    --pst-font-size-h1: 20px;
+    --pst-font-size-h2: 18px;
+    --pst-font-size-h3: 18px;
+    --pst-font-size-h4: 16px;
+    --pst-font-size-h5: 16px;
+    --pst-font-size-h6: 16px;
+    --pst-font-size-milli: 16px;
+}
+
+#api {
+    display: inline;
+    float: right;
+}
+
+.align-right {
+    text-align: right;
+}
+
+.align-center {
+    text-align: center;
+}
+
+.topic-title {
+    font-weight: normal;
+    font-size: 1em;
+}
+
+
+.toctree-l1>a {
+    font-size: 0.9em;
+    font-weight: normal;
+}
+
+.toctree-l2>a {
+    font-size: 1em;
+    font-weight: normal;
+}
+
+.toctree-l3>a {
+    font-size: 1em;
+    font-weight: normal;
+}
+
+.indented-section {
+    margin-left: 1em;
+}
+
+.bd-toc-item a {
+    font-size: 1.1em;
+}
+
+.bd-sidebar {
+    margin-top: 4em !important;
+}
+
+.bd-sidebar-secondary {
+    margin-top: 4em !important;
+    font-size: 1.1em !important;
+}
+
+.bd-sidebar-secondary .bd-toc-item {
+    font-size: 16px !important;
+}
+
+html[data-theme="light"] a {
+    color: hwb(200 13% 47%);
+}
+
+html[data-theme="dark"] a {
+    color: hwb(200 15% 27%);
+}
+
+a {
+    color: hwb(200 11% 41%);
+    text-decoration: underline;
+    font-weight: 400;
+}
+
+a.visited {
+    color: hwb(200 15% 27%);
+    text-decoration: underline;
+    font-weight: 400;
+
+}
+
+.right-next {
+    color: hwb(200 15% 27%);
+    font-weight: 300;
+}
+
+.left-prev {
+    color: hwb(200 15% 27%);
+    font-weight: 300;
+}
+
+.center {
+    text-align: center;
+}
+
+
+.left {
+    text-align: left;
+}
+
+hr {
+    height: 3px;
+    background-color: hwb(200 15% 27%);
+    border: none;
+}
+
+.big-text {
+    font-size: 200%;
+}
+
+.rvdate {
+    font-size: 100%;
+    color: hwb(200 15% 27%);
+}
+
+.rvtitle {
+    font-size: 100%;
+    color: hwb(200 15% 27%);
+}
+
+.rvauthor {
+    font-size: 100%;
+    color: hwb(200 15% 27%);
+}
+
+.admonition {
+    border: none !important;
+}
+
+.admonition .admonition-title {
+    border: none !important;
+}
+
+
+/* Removes the icon for standard notes */
+.admonition.note .admonition-title::before,
+.admonition.note .admonition-title::after {
+    display: none !important;
+    content: "" !important;
+}
+
+table.v-align-middle td,
+table.v-align-middle th {
+    vertical-align: middle !important;
+}
+
+/* 1. Make bullet/definition lists end with the exact same 1rem space as a normal paragraph */
+.bd-article li>dl,
+.bd-article li>dl>dd,
+.bd-article li>dl>dd>p:last-child {
+    margin-bottom: 0 !important;
+}
+
+.bd-article ul {
+    margin-bottom: 1rem !important;
+}
+
+/* 2. Set consistent spacing above and below your raw <hr> (leaves --- transitions untouched) */
+.bd-article hr:not(.docutils) {
+    margin-top: 1.5rem !important;
+    margin-bottom: 1.0rem !important;
+}
+
+/* 3. Remove the extra top margin on the heading right after a raw <hr> (even with anchors/footnotes) */
+.bd-article hr:not(.docutils)+section>h1,
+.bd-article hr:not(.docutils)+section>h2,
+.bd-article hr:not(.docutils)+section>h3,
+.bd-article hr:not(.docutils)+*+section>h1,
+.bd-article hr:not(.docutils)+*+section>h2,
+.bd-article hr:not(.docutils)+*+section>h3,
+.bd-article div:has(> hr:not(.docutils))+section>h2,
+.bd-article div:has(> hr:not(.docutils))+section>h3,
+.bd-article section:has(hr:not(.docutils):last-child)+section>h1,
+.bd-article section:has(hr:not(.docutils):last-child)+section>h2,
+.bd-article section:has(hr:not(.docutils):last-child)+section>h3 {
+    margin-top: 0 !important;
+    margin-block-start: 0 !important;
+}
+
+/* 4. Zero out bottom margins on all inner code-block elements so nothing stacks */
+.bd-article div[class*="highlight-"] .highlight,
+.bd-article div[class*="highlight-"] pre {
+    margin-bottom: 0 !important;
+    margin-block-end: 0 !important;
+}
+
+/* 5. Give only the outermost code-block container the exact same 1rem bottom margin as a normal paragraph */
+.bd-article div[class*="highlight-"] {
+    margin-bottom: 1.5rem !important;
+    margin-block-end: 1.0rem !important;
+}
+
+/* 6. Admonitions (Note, Warning, Tip, etc.): prevent inner stacking and match 1rem bottom spacing */
+.bd-article .admonition> :last-child {
+    margin-bottom: 0 !important;
+}
+
+.bd-article .admonition {
+    margin-bottom: 1.0rem !important;
+    margin-block-end: 1.0rem !important;
+}
+
+/* 7. Footnotes: prevent inner paragraph/table stacking and match 1rem bottom spacing */
+.bd-article aside.footnote> :last-child,
+.bd-article aside.footnote dd> :last-child,
+.bd-article dl.footnote>dd> :last-child,
+.bd-article table.footnote td> :last-child {
+    margin-bottom: 0 !important;
+}
+
+.bd-article aside.footnote,
+.bd-article dl.footnote,
+.bd-article table.footnote {
+    margin-bottom: 1.0rem !important;
+    margin-block-end: 1.0rem !important;
+}
+
+/* Set different highlight background colors for light and dark modes */
+html[data-theme="light"] {
+    --pst-color-target: #d0ebff;
+    /* Example: light blue highlight */
+}
+
+html[data-theme="dark"] {
+    --pst-color-target: #326651;
+    /* Example: dark blue highlight */
+}
+
+html {
+    /* Default is ~4rem; adding 6rem–10rem pushes the heading a few lines down */
+    scroll-padding-top: calc(var(--pst-header-height) + 8rem) !important;
+}

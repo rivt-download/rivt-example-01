@@ -1,0 +1,20 @@
+
+_[C] Bold center text
+-------------------------------------------
+
+Center line of text within the page margins.
+
+.. topic:: _[C]
+    
+    .. code-block:: text
+
+        Syntax:
+            text _[C]
+
+        Example:
+            This text wil be centered. _[C]
+
+=========== ===============================
+API Scope     Insert, Values
+Doc Types     text, PDF, HTML
+=========== ===============================

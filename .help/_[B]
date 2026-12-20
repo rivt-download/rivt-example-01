@@ -1,0 +1,20 @@
+<!-- code: language=markdown -->
+
+_[B] Bold text
+-----------------------------------------------
+
+Bold line of text.
+
+```
+
+        Syntax:
+            text _[B]
+
+        Example:
+            This line of text is bold. _[B]
+```
+
+| API Scope | Doc Types |
+| :--- | :---: | 
+| Insert  | PDF, HTML   |
+| Values  | PDF, HTML   |

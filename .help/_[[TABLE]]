@@ -1,0 +1,29 @@
+TABLE
+--------------------
+
+The  _[[TABLE] block reads and formats a restructured text table and writes the 
+contents to a csv file to the *_rvstor/data/* folder.
+    
+```	
+Syntax:
+	_[[TABLE]] title/filename
+	reST table
+	...
+	_[[END]]  
+```   
+   
+```
+Example: 
+	_[[TABLE]]  my_table
+	=====  ======
+	Name   Age
+	=====  ======
+	John   25
+	Jane   30
+	=====  =====
+	_[[END]]
+```
+
+| API Scope | File Types | Doc Types |
+| :--- | :---: | :---: |
+| rv.I(), rv.V() | csv | txt, PDF, HTML | 
