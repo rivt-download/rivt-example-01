@@ -1,0 +1,19 @@
+**[4]** Text math
+-----------------------------------------
+
+Format math expression into text.
+
+.. topic:: _[M]
+
+    .. code-block:: text
+
+        Syntax:
+            text math expression  _[M]
+
+        Example:
+            f(x,y) = sin(x)**2 + y/5 _[M]
+
+=========== ==========================
+API Scope     Insert, Values
+Doc Types     text, PDF, HTML
+=========== ==========================

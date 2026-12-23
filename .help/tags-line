@@ -1,0 +1,25 @@
+
+**Format line of text**
+
+(ctrl+click (#links))
+
+========== ==================================================== 
+API Scope             Line Tag                                  
+========== ==================================================== 
+rv.I                   text \*word word\* text                  
+rv.I                   text \*\*word word\*\* text              
+rv.I                   text **_[D] label, filename |** text     
+rv.I                   text **_[G] glossary term |** text       
+rv.I                   text **_[S] label, section |** text      
+rv.I                   text **_[U] label, url |** text          
+rv.I,V                 text **_[#]** text                       
+rv.I,V                 text **_[R]**                            
+rv.I,V                 text **_[B]**                            
+rv.I,V                 text **_[C]**                            
+rv.I,V                **title _[T]**                            
+rv.I,V            **text math _[M]** description                
+rv.I,V           **LaTeX math _[L]** description                
+rv.I,V                 text **_[V] var_name |** text            
+all                     **##** text                             
+========== ==================================================== 
+

@@ -1,0 +1,20 @@
+**[5]** LaTeX math 
+-----------------------------------------
+
+Format LaTeX math expression.
+
+.. topic:: _[L]
+
+    .. code-block:: text
+
+        Syntax:
+            LaTeX math expression  _[L]
+
+        Example:
+            \frac{1}{\sqrt{x}} _[L]
+
+=========== ==========================
+API Scope     Insert, Values
+Doc Types     PDF, HTML
+=========== ==========================
+

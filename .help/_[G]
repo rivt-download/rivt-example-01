@@ -1,0 +1,22 @@
+
+**[7]** Glossary link
+------------------------------------------
+
+Link a term to the glossary.
+
+.. topic:: _[G] 
+
+    .. code-block:: text
+
+        Syntax:
+            text _[G] glossary term
+
+        Example:
+            A definition of _[G] namespace
+            is provided in the glossary.
+
+=========== ==========================
+API Scope     Insert, Values
+Doc Types     PDF, HTML
+=========== ==========================
+

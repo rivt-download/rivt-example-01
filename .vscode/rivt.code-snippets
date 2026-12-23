@@ -9,7 +9,7 @@
     },
     "API  Runx ( rvr )": {
         "prefix": "rvr",
-        "description": "API Run - short",
+        "description": "Min Run API",
         "scope": "python",
         "body": [
             "rv.R(\"\"\"${1:section-label} ",
@@ -18,9 +18,9 @@
             "    \"\"\")"
         ]
     },
-    "API Runx( rvrx )": {
-        "prefix": "rvrx",
-        "description": "API Run - full",
+    "API Runx( rvr2 )": {
+        "prefix": "rvr2",
+        "description": "API Run",
         "scope": "python",
         "body": [
             "rv.R(\"\"\"${1:label} | ${2:shmpn} | ${3:file}",
@@ -31,7 +31,7 @@
     },
     "API Insert ( rvi )": {
         "prefix": "rvi",
-        "description": "API Insert - short",
+        "description": "Min Insert API",
         "scope": "python",
         "body": [
             "rv.I(\"\"\"${1:section-label} ",
@@ -40,9 +40,9 @@
             "    \"\"\")"
         ]
     },
-    "API Insertx ( rvix )": {
+    "API Insertx ( rvi2 )": {
         "prefix": "rvix",
-        "description": "API Insert - full",
+        "description": "Insert API",
         "scope": "python",
         "body": [
             "rv.I(\"\"\"${1:label} | ${2:shmpn} | ${3:file}",
@@ -53,7 +53,7 @@
     },
     "API  Values ( rvv )": {
         "prefix": "rvv",
-        "description": "Values API method",
+        "description": "Min Values API",
         "scope": "python",
         "body": [
             "rv.V(\"\"\"${1:section-label} ",
@@ -62,8 +62,8 @@
             "    \"\"\")"
         ]
     },
-    "API Valuesx ( rvvx )": {
-        "prefix": "rvvx",
+    "API Valuesx ( rvv2 )": {
+        "prefix": "rvv2",
         "description": "Values API method",
         "scope": "python",
         "body": [
@@ -76,10 +76,21 @@
     },
     "API Text ( rvt )": {
         "prefix": "rvt",
-        "description": "Text API method",
+        "description": "Min Task API",
         "scope": "python",
         "body": [
-            "rv.T(\"\"\"${1:label} | ${2:shmpn} | ${3|PYTHON,python,text,note,rst,boldn,italicn|} | ${4:file}",
+            "rv.T(\"\"\"${1:label}",
+            "    ",
+            "    ${0:text} ",
+            "    \"\"\")"
+        ]
+    },
+    "API Text ( rvt2 )": {
+        "prefix": "rvt2",
+        "description": "Task API",
+        "scope": "python",
+        "body": [
+            "rv.T(\"\"\"${1:label} | ${2:shmpn} |  ${3:file}",
             "    ",
             "    ${0:text} ",
             "    \"\"\")"
@@ -98,14 +109,16 @@
     },
     "API exit (  rvx )": {
         "prefix": "rvx",
-        "description": "exit rivt file ",
+        "description": "exit rivt file",
         "scope": "python",
         "body": [
-            "rv.X()"
+            "rv.X(\"\"\" ",
+            " ",
+            "\"\"\")"
         ]
     },
-    "compare ( =<>)": {
-        "prefix": "=<>",
+    "compare ( compare )": {
+        "prefix": "compare",
         "description": "assign value to function",
         "scope": "python",
         "body": [
@@ -113,144 +126,136 @@
             ""
         ]
     },
-    "function ( :=: )": {
+    "eval ( eval )": {
         "prefix": ":=:",
         "description": "assign value to function",
         "scope": "python",
         "body": [
-            "${1:var} :=: ${2:funct} | ${3:unit1}, ${4:unit2}, ${5:dec} | ${0:descrip}"
+            "${1:var} [EVAL] ${2:funct} | ${3:unit1}, ${4:unit2}, ${5:dec} | ${0:descrip}"
         ]
     },
-    "assign ( <=: )": {
+    "calc ( calc )": {
         "prefix": "<=:",
         "description": "assign value to expression",
         "scope": "python",
         "body": [
-            "${1:var} <=: ${2:expr} | ${3:unit1}, ${4:unit2}, ${5:dec} | ${0:descrip}"
+            "${1:var} [CALC] ${2:expr} | ${3:unit1}, ${4:unit2}, ${5:dec} | ${0:descrip}"
         ]
     },
-    "define ( ==: )": {
-        "prefix": "==:",
-        "description": "define variables",
+    "define ( is )": {
+        "prefix": "is",
+        "description": "define rivt values",
         "scope": "python",
         "body": [
-            "${1:var} ==: ${2:val} | ${3:unit1}, ${4:unit2}, ${5:dec} | ${0:descrip}"
+            "${1:var} [IS] ${2:val} | ${3:unit1}, ${4:unit2}, ${5:dec} | ${0:descrip}"
         ]
     },
-    "cmd image ( |im )": {
-        "prefix": "|im",
+    "cmd image ( image )": {
+        "prefix": "image",
         "description": "insert image",
         "scope": "python",
         "body": [
             "| IMAGE | ${1:file} | ${2:caption}, ${3:scale}, ${4|num,non|}, ${5|time,not|} ${0}"
         ]
     },
-    "cmd image2 ( |i2 )": {
-        "prefix": "|i2",
+    "cmd image2 ( 2image )": {
+        "prefix": "2image",
         "description": "insert side by side images",
         "scope": "python",
         "body": [
             "| IMAGE2 | ${1:file}, ${2:file} | ${3:caption}, ${4:caption}, ${5:scale}, ${6:scale}, ${7|num,non|}, ${8|num,non|}  ${0}"
         ]
     },
-    "cmd attachpdf(  |at  )": {
-        "prefix": "|at",
+    "cmd attachpdf(  attach  )": {
+        "prefix": "attach",
         "description": "attach pdf file - D api",
         "scope": "python",
         "body": [
             "| attachpdf | src/${1:path} | ${0:cover title} "
         ]
     },
-    "cmd publish ( |pu )": {
-        "prefix": "|pu",
+    "cmd publish ( publish )": {
+        "prefix": "publish",
         "description": "command publish doc - API rv.D",
         "scope": "python",
         "body": [
             "| PUBLISH | ${1:doc title} | ${0|pdf,html,txt,pdftex|}"
         ]
     },
-    "cmd table ( |ta )": {
-        "prefix": "|ta",
+    "cmd table ( table )": {
+        "prefix": "table",
         "description": "command table from file - API rv.I and rv.V",
         "scope": "python",
         "body": [
             "| TABLE | ${1:file} | ${2:title}, ${3:max-col-width}, ${4|head,nohead|}, ${4|num,nonum|}, ${0:} "
         ]
     },
-    "cmd text ( |te )": {
-        "prefix": "|te",
-        "description": "command insert text from file API rv.I and rv.V",
-        "scope": "python",
-        "body": [
-            "| TEXT | ${1:file} | ${2|text, wrap, italic, bold|}"
-        ]
-    },
-    "tag bold center ( _ce )": {
-        "prefix": "_ce",
+    "tag bold center ( center )": {
+        "prefix": "center",
         "description": "tag bold line and center",
         "scope": "python",
         "body": [
             "_[C]"
         ]
     },
-    "tag bold ( _bo )": {
-        "prefix": "_bo",
+    "tag bold ( bold )": {
+        "prefix": "bold",
         "description": "tag bold line",
         "scope": "python",
         "body": [
             "_[B]"
         ]
     },
-    "tag right ( _ri )": {
-        "prefix": "_ri",
+    "tag right ( right )": {
+        "prefix": "right",
         "description": "tag right justify",
         "scope": "python",
         "body": [
             "_[R]"
         ]
     },
-    "tag ascii math  ( _ma )": {
-        "prefix": "_ma",
+    "tag ascii math  ( math )": {
+        "prefix": "math",
         "description": "tag ascii math equation",
         "scope": "python",
         "body": [
             "_[M]"
         ]
     },
-    "tag latex eq ( _la }": {
-        "prefix": "_la",
+    "tag latex ( latex }": {
+        "prefix": "latex",
         "description": "tag latex equation",
         "scope": "python",
         "body": [
             "_[L]"
         ]
     },
-    "tag table ( _ta  )": {
-        "prefix": "_ta",
+    "tag title ( title  )": {
+        "prefix": "title",
         "description": "tag table title and number",
         "scope": "python",
         "body": [
             "_[T]"
         ]
     },
-    "tag footnote  ( _fo )": {
-        "prefix": "_fo",
+    "tag footnote  ( foot )": {
+        "prefix": "foot",
         "description": "tag footnote mark",
         "scope": "python",
         "body": [
-            "_[#]"
+            "_[N] "
         ]
     },
-    "tag url ( _ur )": {
-        "prefix": "_ur",
+    "tag url ( url )": {
+        "prefix": "url",
         "description": "tag url",
         "scope": "python",
         "body": [
             "_[u] ${1: url label}, https://${0: url} |"
         ]
     },
-    "tag section  ( _se )": {
-        "prefix": "_se",
+    "tag section  ( section )": {
+        "prefix": "section",
         "description": "section link",
         "scope": "python",
         "body": [
@@ -265,8 +270,8 @@
             "---------------"
         ]
     },
-    "block table ( [ta )": {
-        "prefix": "[ta",
+    "block table ( blktable )": {
+        "prefix": "blktable",
         "description": "table block",
         "scope": "python",
         "body": [
@@ -275,17 +280,7 @@
             "_[[END]]"
         ]
     },
-    "block args ( [ar )": {
-        "prefix": "[ar",
-        "description": "argument block",
-        "scope": "python",
-        "body": [
-            "_[[ARGS]] ${1:title}",
-            "${0:text}",
-            "_[[END]]"
-        ]
-    },
-    "endnotes ( [no  )": {
+    "endnotes ( note  )": {
         "prefix": "[no",
         "description": "block tag endnotes",
         "scope": "python",
@@ -296,7 +291,7 @@
             "_[[END]]"
         ]
     },
-    "write ( [wr )": {
+    "write ( write )": {
         "prefix": "[wr",
         "description": "block tag write",
         "scope": "python",
@@ -307,14 +302,13 @@
             "_[[END]]"
         ]
     },
-    "end (  [en )": {
-        "prefix": "[en",
+    "end ( end )": {
+        "prefix": "end",
         "description": "block end",
         "scope": "python",
         "body": [
-            "_[[END]]",
+            "_[[END]] ",
             "",
-            ""
         ]
     }
 }

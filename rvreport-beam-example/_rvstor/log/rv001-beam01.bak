@@ -1,55 +1,76 @@
 #! python3
-"""This is a rivt report example with a single rivt file. It is used in the
-tutorial at https://www.rivt.info (ctrl+click to navigate links).
+"""This rivt report example covers publishing a report with a single rivt file.
+See the tutorial at https://www.rivt.info for additional information (use
+ctrl+leftclick to navigate links)
 
-Examples with more components can be downloaded from openModels.engineering. T
+1. This example illustrates:
+    - APIs: rv.R(), rv.I(), rv.V(), rv.D()
+    - rivt commands and tags
+    - Run API - executes scripts
+    - Insert API - inserts static text and images
+    - Values API - evalates rivt variables, equations and functions
+    - Doc API - formats and publishes the rivt doc
+    - Non-printing comments
+    - rivt Help - with cursor in markup press alt-p or right click and Open File Under Cursor)
+    - Navigation - section folding and runtime cells (ctrl-alt-c)
+    - Images and tables
+    - Url links and footnotes
+    - Metadata and publishing
 
-rivt-example-02 (multiple files in report)
-    In addition to Example 1 this also convers, handbooks, scripts.
+Examples that illustrate additional features and tools may be downloaded at
+http://openModels.engineering:
 
-rivt-example-03 (use handbook to build report)
-    In addition to Example 1 this also convers, handbooks, scripts.
+2. rivt-example-02 covers rv.T() tasks and reports from multiple docs
 
-rivt-example-04 (use tools to supplement report)
-    In addition to Example 1 this also convers, handbooks, scripts.
+3. rivt-example-03 covers the use of rivt handbooks
 
-This example illustrates:
-
-    - rv.R(), rv.I(), rv.V(), rv.D() APIs (Run, Insert, Values, Docs)
-    - Inline comments
-    - Footnotes
-    - Navigation and runtime cells (inserted with Ctrl-Alt-C)
-    - Url links
-    - Help file links [ .help/helptoc.md ]
-    - Image commands
-    - Line and block tags
-    - Table commands
-    - Equation definitions and assignments
-    - Functions
-    - Metadata and Publishing
+4. rivt-example-04 covers the use of rivt tools
 """
 
 import rivtlib.rvapi as rv
 
-# defaults are shown - comment settings are only needed if changed
+# A rivt file is a .py file beginning with the rivtlib import statement.
+# It is followed by comment settings where they differ from (defaults).
 # rv set_width = 80  ; character width of text output (80)
-# rv no_tag = true ; if false, the API type is added to section number (true)
-# rv private = true ; if false, default section heading changed to public (private)
+# rv no_tag = true ; if false, the API type is added to the section number (true)
+# rv private = true ; if false, default section heading changed to public (true)
+# rivt API methods follow in any order or frequency with a single rv.D() method
+# at the end that generates a publication.
 
-# %% rv.I("""Summary and Loads
-rv.I("""Summary and Loads
 
-    The following example file calculates and publishes the maximum stress and
-    deflection in a simply supported, uniformly loaded beam using E-B theory
-    _[#]. Its purpose it to illustrate the use of some of the most common 
-    *rivt markup* functions, assignments, commands and tags.  
+# %% rv.I("""Overview
+rv.I("""Overview
 
-    The file may be formatted as a text, PDF or HTML doc by changing the type
-    parameter in the Doc API - rv.D() at the end of each rivt file. 
+    The rv.I() API inserts static resources including text, equations and
+    images. 
 
-    Dead and live loads effects are taken from ASCE 7-05 _[#]
+    This example calculates the maximum stress and deflection in a simply
+    supported, uniformly loaded beam _[N] .  It is organized in sections with
+    the section title provided in the API header. When cell labels are inserted
+    with ctrl+alt+C (cursor in the section title), the navigation panel to the
+    left can be used to navigate and run specific sections of the file during
+    development. Sections can also be folded for overview and navigation using
+    buttons on the action bar at the bottom of the screen.  
+    
+    The file may be published as a text, PDF or HTML doc by changing the doc
+    type in the Doc API - rv.D() located at the end of the file (see navigation
+    panel).
 
-    _[[TABLE]]  Load Effects 
+    ## rivt provides interactive help. With the cursor on a rivt markup word 
+    ## pressing alt-P or right click and "Open file under cursor" provides a 
+    ## Command Pallet option to open the specific rivt help file.
+    ## Any file name in a command or a reference in brackets [ ref ] can be 
+    ## opened this way. Note that comment lines with double hashes do not 
+    ## appear in the doc. 
+    
+    """)
+
+# %% rv.I("""Load Effects
+rv.I("""Load Effects 
+
+    Load factors from ASCE 7-05 are used in the calculation _[N] . 
+
+    _[[TABLE]]  Load Factors
     ============= ================================================
     Equation No.    Load Combination
     ============= ================================================
@@ -58,103 +79,106 @@ rv.I("""Summary and Loads
     16-3           1.2(D+F+T) + 1.6(Lr or S or R) + (f1L or 0.8W)
     ============= ================================================
     _[[END]]
+
 """)
 
 # %% rv.V("""Loads and Geometry
 rv.V("""Loads and Geometry 
     
-    Value definitions are formatted as a table. The parameters include formatted
-    units 1 and 2 and a description (second unit may be omitted with --). The
-    line tag [T] labels and numbers the table.
+    The rv.V() API evaluates rivt values, equations and functions. 
     
+    The IS assignment defines variable values with units and formatting.
+    Variable naming conventions use an underscore_number (subscript) to
+    maintain unique variables. Units with underscore signify denominators. For
+    built-in units click on [ units ]. 
+    
+    When definitions are grouped they are formatted to a table in the doc. 
+
     Define Unit Loads _[T]
-    D_1 ==: 3.8 * lbf_ft2 | lbf_ft2, kPA, 2 | joists DL         
-    D_2 ==: 2.1 * lbf_ft2 | lbf_ft2, kPA, 2 | plywood DL          
-    D_3 ==: 10.0 * lbf_ft2 | lbf_ft2, kPA, 2 | partitions DL       
-    D_4 ==: 2 * 1.5 * kip_ft | kip_ft, kN_m, 2 | fixed machinery DL
-    L_1 ==: 40 * lbf_ft2 | lbf_ft2, kPA, 2 | ASCE7-O5 LL
-    b_1 ==: 10 * inch | inch, mm, 2 | beam width
-    h_1 ==: 18 * inch | inch, mm, 2 | beam depth
-    E_1 ==: 29000 * kip_in2 | kip_in2, MPA, 2 | modulus of elasticity
-    Fb_1 ==: 20000 * lbf_in2 | lbf_in2, MPA, 2 | allowable stress   
-    
-    The |VALTABLE| command reads variable values from a file in the rvsrc/data
-    folder. The coomand parameters are the table title, followed by the max
-    column width which wraps the variable descriptions read from the file. 
-
-    | VALTABLE | beam1.csv | Beam Geometry, 40
-
-    The |IMAGE| command reads an image file in the rvsrc/image folder. The
-    command parameters are the image title, followed by the size as a percent of
-    the page column width, the `num` or `non` switch that numbers the image, and
-    the date lable or `nod` switch which adds a date stamp to the image
-    (generally used for web screen shots).
-
-    | IMAGE | beam1.png | Beam Diagram, 60, num, nod
-
-    Value assignments are equations with formatting parameters similar to
-    definitions. The [C] tag bolds and centers the label line.
-
-    Uniform Distributed Loads _[C]
-    dl_1 <=: 1.2 * (spc_1 * (D_1 + D_2 + D_3) + D_4) | kip_ft, kN_m, 2 | Dead load [ASCE7-05 2.3.2]
-
-    ll_1 <=: 1.6 * spc_1 * L_1 | kip_ft, kN_m, 2 | Live load [ASCE7-05 2.3.2]
-    
-    omega_1 <=: dl_1 + ll_1 | kip_ft, kN_m, 2 | Total load [ASCE7-05 2.3.2]
+    D_1 [IS] 3.8 * lbf_ft2 | lbf_ft2, kPA, 2 | joists DL         
+    D_2 [IS] 2.1 * lbf_ft2 | lbf_ft2, kPA, 2 | plywood DL          
+    D_3 [IS] 10.0 * lbf_ft2 | lbf_ft2, kPA, 2 | partitions DL       
+    D_4 [IS] 2 * 1.5 * kip_ft | kip_ft, kN_m, 2 | fixed machinery DL
+    L_1 [IS] 40 * lbf_ft2 | lbf_ft2, kPA, 2 | ASCE7-O5 LL
+    b_1 [IS] 10 * inch | inch, mm, 2 | beam width
+    h_1 [IS] 18 * inch | inch, mm, 2 | beam depth
+    E_1 [IS] 29000 * kip_in2 | kip_in2, MPA, 2 | modulus of elasticity
+    Fb_1 [IS] 20000 * lbf_in2 | lbf_in2, MPA, 2 | allowable stress   
     
     """)
 
-# %% rv.R("""Beam Functions
-rv.R("""Beam Functions 
 
-    ## Indented comments with double hashes will not appear in the doc
-    ## A summary of commands in the help file is at .help/commands.md#Table
-   
-    The rv.R() API processes scripts and functions. Short scripts and functions
-    can be defined in the rivt file. Longer programs are read from files in
-    rvsrc/scripts. The following command imports functions from a file that
-    calculate section properties, moments and deflections. 
+rv.V("""Beam
+    This command reads definitions from a file.
+    | VALTABLE | data/beam1.csv | Beam Geometry, all, num
 
-    ## For help right click on .help/commands.md#functions and select file under cursor
-    | FUNCTIONS | sectprop.py | Beam functions
+    This command reads and inserts an image.
+    | IMAGE | image/beam1.png | Beam Diagram, 60, num, --
 
+    The CALC assignment evaluates equations with variables. Formatting
+    parameters are similar to definitions. 
+
+    Uniform Distributed Loads _[C]
+    dl_1 [CALC] 1.2 * (spc_1 * (D_1 + D_2 + D_3) + D_4) | kip_ft, kN_m, 2 | Dead load [ASCE7-05 2.3.2]
+
+    ll_1 [CALC] 1.6 * spc_1 * L_1 | kip_ft, kN_m, 2 | Live load [ASCE7-05 2.3.2]
+    
+    omega_1 [CALC] dl_1 + ll_1 | kip_ft, kN_m, 2 | Total load [ASCE7-05 2.3.2]
+    
     """)
 
 # %% rv.V("""Beam Response
 rv.V("""Beam Response
 
-    The function assignment evaluates the function using previously defined
-    arguments.
+    The FUNCTION command imports one or more functions from a Python file.  Once
+    imported they may be invoked in EVAL assignments using previously defined
+    values as arguments. In this exammple the functions calculate section
+    properties, moments and deflections. The function file, like any file, can
+    be opened with alt+p when the cursor is in the file name.
+    
+    | FUNCTION | sectprop.py | Beam functions
 
-    section_1 :=: rectsect(b_1, h_1) | in3, cm3, 2 | rectangle - S (sectprop.py)
+    The EVAL assignment evaluates a function using previously defined variables.
+    Formatting parameters are similar to definitions. 
 
-    inertia_1 :=: rectinertia(b_1, h_1) | in4, cm4, 1 | rectangle - I (sectprop.py)
+    modulus_1 [EVAL] rectmod(b_1, h_1) | in3, cm3, 2 | rectangle - S (sectprop.py)
 
-    ## The | IMAGE2 | command places two images side by side.
+    inertia_1 [EVAL] rectinertia(b_1, h_1) | in4, cm4, 1 | rectangle - I (sectprop.py)
     
     | IMAGE2 | ss-beam2.png, ss-beam1.png | Moment diagram, Deflection diagram, 46, 54, num, num
-
-    The line tag [M] formats the symbolic math equation using utf-8 text. The
-    equal sign does not evaluate anything.
     
     σ1 = M1 / S1 _[M]  
 
-    The following equations evaluate moments and stress, compare values and
-    calculate the midspan deflection using a function.
+    The following equations calculate, evaluate and compare values.
 
-    Maximum bending stress formula _[B]
-    m_1 <=: omega_1 * spn_1**2 / 8 | ftkips, mkN, 2 | Mid-span UDL moment 
+    Maximum bending _[B]
+    m_1 [CALC] omega_1 * spn_1**2 / 8 | ftkips, mkN, 2 | Mid-span UDL moment 
+    fb_1 [CALC] m_1 / modulus_1 | lbf_in2, MPA, 1 | Bending stress 
+
+    Comparison assignments evaluate to true or false and provide corresponding
+    output text. For the comparison operator help file open [ compare ].
     
-    fb_1 <=: m_1 / section_1 | lbf_in2, MPA, 1 | Bending stress 
+        
+    fb_1 [<] Fb_1 | kip_in2, 2, OK, >>> NOT OK | Stress ratio 
 
-    fb_1 < Fb_1 | kip_in2, 2, OK, >>> NOT OK | Stress ratio 
+    Maximum deflection _[B]
+    delta_1 [EVAL] midspan_delta(spn_1, omega_1, E_1, inertia_1) | inch, mm, 2 | mid-span deflection (sectprop.py)
 
-    delta_1 :=: midspan_delta(spn_1, omega_1, E_1, inertia_1) | inch, mm, 2 | mid-span deflection (sectprop.py)
+    """)
 
-    The [[ENDNOTES]] block tag is inserted at the end of a file before rv.D().
-    Entries are separated by a blank line and assigned in order of occurence in
-    the file above.
+# %% rv.R("""Beam Functions
+rv.R("""Beam Geometry
 
+    The rv.R() API runs scripts. Short scripts can be defined using inline
+    blocks. Longer programs are read from files stored in the rvsrc/scripts
+    folder using the SCRIPT command.
+
+    _[[SCRIPT]] PYTHON
+
+
+    _[[END]] 
+    
+    
     _[[ENDNOTES]]
     "Euler–Bernoulli beam theory", Wikipedia, Wikimedia Foundation. [Online].
     https://en.wikipedia.org/wiki/Euler_Bernoulli_beam_theory. 
@@ -162,7 +186,7 @@ rv.V("""Beam Response
 
     ASCE/SEI 7-05, Minimum Design Loads for Buildings and Other Structures,
     American Society of Civil Engineers, 2005.
-    _[[END]]]
+    _[[END]]
     
     """)
 

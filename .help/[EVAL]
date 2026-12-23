@@ -1,0 +1,21 @@
+`[EVAL]`
+-----------------
+
+[EVAL] assigns a value to a function and writes the values to  /_rvsrc/dat/v*num-s-n*.csv
+where *num* is the *doc number*, *s* is the section number and *n* is a sequence number. 
+The label is a reference printed with the function. Dual units may be specified.  Unit1 is 
+required.  The decimal integer specifies the number  of places after the decimals. 
+Parameters may be omitted using a double dash.
+
+    Syntax:	
+    c [EVAL] function name(arg1, arg2) | unit1, unit2, decimals | label, num
+
+
+    Example:
+    c_1 [EVAL] func1(a,b) | KIP, KN, 2 | ACI 318-19 Table 22.5.5.1, num 
+
+
+| API Scope | File Types | Doc Types |
+| :--- | :---: | :---: |
+| rv.V() | csv | txt, PDF, HTML | 
+

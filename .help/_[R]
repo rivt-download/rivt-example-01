@@ -1,0 +1,20 @@
+
+**[2]** Right justify text
+-------------------------------------------
+
+Right justify line of text within the page margins.
+
+.. topic:: _[R]
+    
+    .. code-block:: text
+
+        Syntax:
+            text _[C]
+
+        Example:
+            This text wil be right justified. _[R]
+
+=========== ==========================
+API Scope     Insert, Values
+Doc Types     text, PDF, HTML
+=========== ==========================

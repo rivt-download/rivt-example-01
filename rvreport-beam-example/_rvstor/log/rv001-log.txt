@@ -1,17 +1,14 @@
-12-19 18:31  rv001-beam01   INFO     Doc start
-12-19 18:31  rv001-beam01   INFO     rivtlib version: 1.0.0a19
-12-19 18:31  rv001-beam01   INFO     rivt backup : C:\Users\rodhh\Projects\OS\rivt-git\rivt-example-01\rvreport-beam-example\_rvstor\log\rv001-beam01.bak
-12-19 18:31  rv001-beam01   INFO     Summary and Loads
-12-19 18:31  rv001-beam01   INFO     SECTION 0.1-1 - type I
-12-19 18:31  rv001-beam01   INFO     tag : _[[TABLE]]
-12-19 18:31  rv001-beam01   INFO     Loads and Geometry 
-12-19 18:31  rv001-beam01   INFO     SECTION 0.1-2 - type V
-12-19 18:31  rv001-beam01   INFO     tag : _[T]
-12-19 18:31  rv001-beam01   INFO     command : VALTABLE
-12-19 18:31  rv001-beam01   INFO     command : IMAGE
-12-19 18:31  rv001-beam01   DEBUG    STREAM b'IHDR' 16 13
-12-19 18:31  rv001-beam01   DEBUG    STREAM b'pHYs' 41 9
-12-19 18:31  rv001-beam01   DEBUG    STREAM b'IDAT' 62 8192
-12-19 18:31  rv001-beam01   INFO     tag : _[C]
-12-19 18:31  rv001-beam01   INFO     Beam Functions 
-12-19 18:31  rv001-beam01   INFO     SECTION 0.1-3 - type R
+12-22 18:04  rv001-beam01   INFO     Doc start
+12-22 18:04  rv001-beam01   INFO     rivtlib version: 1.0.0a19
+12-22 18:04  rv001-beam01   INFO     rivt backup : C:\Users\rodhh\Projects\OS\rivt\rivt-example-01\rvreport-beam-example\_rvstor\log\rv001-beam01.bak
+12-22 18:04  rv001-beam01   INFO     Overview
+12-22 18:04  rv001-beam01   INFO     SECTION 0.1-1 - type I
+12-22 18:04  rv001-beam01   INFO     Load Effects 
+12-22 18:04  rv001-beam01   INFO     SECTION 0.1-2 - type I
+12-22 18:04  rv001-beam01   INFO     tag : _[[TABLE]]
+12-22 18:04  rv001-beam01   INFO     Loads and Geometry 
+12-22 18:04  rv001-beam01   INFO     SECTION 0.1-3 - type V
+12-22 18:04  rv001-beam01   INFO     tag : _[T]
+12-22 18:04  rv001-beam01   INFO     Beam
+12-22 18:04  rv001-beam01   INFO     SECTION 0.1-4 - type V
+12-22 18:04  rv001-beam01   INFO     command : VALTABLE

@@ -1,0 +1,23 @@
+
+**[8]** Section link
+-----------------------------------------
+
+Create a link to the section label defined in the API header with optional
+link text. If the text is ommitted the section label is used for the link.
+
+.. topic:: _[S]
+
+        .. code-block:: text
+
+        Syntax:
+            text _[S] link text, section title |
+
+        Example:
+            This creates a link to _[S] Section Title, actual section label
+            which provides more detail.
+
+=========== ==========================
+API Scope     Insert, Values
+Doc Types     PDF, HTML
+=========== ==========================
+

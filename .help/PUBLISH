@@ -1,0 +1,20 @@
+
+Publish doc
+-------------------------------------------
+
+ 
+
+Publishes a *doc*. 
+
+    Syntax:
+        | PUBLISH | ini relative path | rst2pdf, texpdf, tex, hmtl
+
+    Example:
+        | PUBLISH | ini relative path | rst2pdf
+
+=========== ==========================
+API Scope     rv.D
+File Types    tex, html, text, pdf
+Doc Types     text, PDF, HTML
+=========== ==========================
+

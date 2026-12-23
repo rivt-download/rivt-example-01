@@ -1,0 +1,27 @@
+
+
+.. _Attach PDF:
+
+Attach PDF
+-------------------------------------------
+
+Appends or prepends a PDF file to the *doc*. The title parameter generates an
+Appendix cover page with the specified title. A "-" omits the over page. For
+HTML *docs* the file is inserted as a donwload link.
+
+.. topic:: | ATTACHPDF |
+
+    .. code-block:: text
+
+        Syntax:
+            | ATTACHPDF | relative path | *front;back*, title
+  
+        Example:
+            | ATTACHPDF | relative path | *front;back*, title
+
+
+=========== ==========================
+API Scope     rv.D
+File Types    tex, html, text, pdf
+Doc Types     text, PDF, HTML
+=========== ==========================

@@ -8,7 +8,7 @@ sections.
 """
 
 
-def rectsect(b, d):
+def rectmod(b, d):
     """section modulus of rectangle
 
     Args:

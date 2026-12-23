@@ -1,0 +1,21 @@
+
+.. _Copy file:
+
+COPY
+-------------------------------------------
+
+Copy files using absolute paths. -rvsrc- is an alias for the rvsrc folder.
+OS alias may also be used e.g. %USERPROFILE% on Windows.
+
+.. code-block:: text
+
+    Syntax:
+        | COPY | abs src path | abs dest path | file name and wildcards
+    Example:
+        | COPY | -rvsrc-/scripts | %USERPROFILE%/venv1
+
+=========== ==========================
+API Scope     Tools
+File Types    *.*
+Doc Types     text, PDF, HTML
+=========== ==========================

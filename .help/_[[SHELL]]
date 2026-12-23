@@ -1,0 +1,62 @@
+**B.4-6** Shell script
+-------------------------------------------------------------------------------- 
+
+.. raw:: html
+
+    <hr>
+    
+Runs shell scripts that run external programs. The shell parameters include
+specifying the operating system, process control and terminal window control.
+The os parameter specifies the terminal type. The wait parameter specifies
+whether rivt file processing waits for the script to complete before
+continuing. The open parameter specifies whether to keep the shell window open
+after execution.
+
+.. topic:: _[[SHELL]] 
+
+    .. code-block:: text
+        
+        Syntax:
+            _[[SHELL]] win;mac;linux,wait; nowait,open; close
+            shell command
+            ...
+            _[[END]]
+    
+        
+        Example:
+            _[[SHELL]] win,nowait,open
+            dir
+            path
+            _[[END]]
+
+=========== ==========================
+API Scope     Run
+Doc Types     text, PDF, HTML
+=========== ==========================
+
+#SHELL
+-------------------------------------------
+
+The SHELL command runs shell scripts including .cmd, .bat and .sh files. The
+*os* parameter specifies the operating system: *win*, *mac* or *linux*. The
+*wait; nowait* specifies whether rivt file processing waits for the script to
+complete before continuing.
+
+If the *doc* is part of a report and no path is specified, the file is assumed to
+be in the default folder */src/run/* . Otherwise the path is specified relative
+to the report root (rivt file folder). If the doc is a single doc the file is
+read from the rivt file folder.
+
+.. code-block:: text
+
+    Syntax:
+        | SHELL | relative file path | file name
+
+    Example:
+        | SHELL | rvsrc | sap.cmd
+
+=========== ==========================
+API Scope     rv.R
+File Types    .cmd, .bat, .sh, .bsh 
+Doc Types     text, PDF, HTML
+=========== ==========================

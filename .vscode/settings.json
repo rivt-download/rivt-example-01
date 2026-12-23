@@ -83,7 +83,7 @@
             },
             {
                 "name": "ToggleSpell",
-                "color": "orange",
+                "color": "green",
                 "useVsCodeApi": true,
                 "command": "cSpell.toggleEnableSpellChecker",
             },
@@ -94,7 +94,7 @@
                 "command": "editor.foldAll"
             },
             {
-                "name": "Unfold",
+                "name": "UnfoldAll",
                 "color": "orange",
                 "useVsCodeApi": true,
                 "command": "editor.unfoldAll"
@@ -314,7 +314,7 @@
             "color": "#0f8f69",
         },
         {
-            "text": "| FUNCTIONS |",
+            "text": "| FUNCTION |",
             "color": "#0f8f69",
         },
         {
@@ -393,7 +393,7 @@
             "isWholeLine": true,
         },
         {
-            "text": "_[[ARGS]]",
+            "text": "_[[SCRIPT]]",
             "color": "#4989a2",
             "isWholeLine": true,
         },

@@ -1,4 +1,26 @@
 _[N]
 -----------------
 
-The _[N] tag inserts a footnote number.
+The _[N] tag inserts an auto-incremented footnote number.
+
+**[6]**  Endnote number
+-------------------------------------
+
+Assign endnote number to the text in order of processing. Endnotes
+are defined with the block tag _[[ENDNOTE]] and are listed at the end of the
+*doc*. 
+    
+.. topic:: _[#] 
+
+    .. code-block:: text
+
+        Syntax:
+            text _[#] more text
+
+        Example:
+            This is a sentence with an endnote _[#] tag.
+
+=========== ==========================
+API Scope     Insert, Values
+Doc Types     text, PDF, HTML
+=========== ==========================

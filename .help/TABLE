@@ -1,0 +1,31 @@
+
+#TABLE
+------------------------------------------
+
+The TABLE command reads csv, xls, and rst files and outputs formatted tables.
+The title may be ommited by inserting a hyphen "-". The width parameter
+specifies the maximum character width of a column. The align parameter
+specifies the cell justification - left, center, right. The number parameter
+specifies whether the table is numbered. For csv files, the head parameter
+specifies whether the first row is a column header.
+
+If a *doc* is part of a report and no path is specified, the file is assumed to
+be in the default folder */src/data/* . Otherwise the path needs to be specified
+relative to the report root (rivt file folder). If the doc is a 
+single doc the file is read from the rivt file folder.
+
+.. topic:: | TABLE |   
+
+    .. code-block:: text
+
+        Syntax:
+            | TABLE | rel path | title, max width, rows, l;c;r, head;nohead, num;nonum 
+
+        Example:
+            | TABLE | file1.csv | Forces, 30, 0:0, c, nohead, num 
+
+=========== ==========================
+API Scope     rv.I, rv.V
+File Types    csv, xls, rst
+Doc Types     text, PDF, HTML
+=========== ==========================

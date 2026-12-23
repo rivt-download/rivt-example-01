@@ -1,0 +1,18 @@
+`[IS]`
+-----------------
+
+[IS] defines a rivt variable that includes units, formatting and references. Dual units 
+may be specified.  Unit1 is required.  The decimal integer specifies the 
+number of decimal places. Parameters may be omitted using a double dash.
+
+	Syntax:
+	c [IS] 5*unit | unit1, unit2, decimal | label, *num*
+
+	Example:
+    D_1 [IS] 10*IN | IN, M, 3 | beam depth, *num*
+
+
+| API Scope | File Types | Doc Types |
+| :--- | :---: | :---: |
+| rv.V() | csv | txt, PDF, HTML | 
+

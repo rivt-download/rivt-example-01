@@ -1,0 +1,21 @@
+**[10]** Substitute value
+------------------------------------------
+
+Insert the value of  _[V] var_name | in the line.
+
+.. topic:: _[V]
+
+    .. code-block:: text
+
+        Syntax:
+            text _[V] var_name | more text
+
+        Example:
+            The value of my_var is _[V] is my_var|.
+            The value of my_var is 5.
+
+=========== ==========================
+API Scope     Insert, Values
+Doc Types     text, PDF, HTML
+=========== ==========================
+

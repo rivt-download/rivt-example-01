@@ -1,0 +1,21 @@
+
+**[3]** Download link
+-------------------------------------------
+
+Insert a download link.
+
+.. topic:: _[D]
+    
+    .. code-block:: text
+
+        Syntax:
+            text _[D] label, filename | text
+
+        Example:
+            This is a link to _[D] my file, my_file.pdf | for download.
+
+=========== ==========================
+API Scope     Insert
+Doc Types     text, PDF, HTML
+=========== ==========================
+

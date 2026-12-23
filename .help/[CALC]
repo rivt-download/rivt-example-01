@@ -1,0 +1,19 @@
+`[CALC]`
+-----------------
+
+[CALC] assigns a value to an equation and writes the values to  /_rvsrc/data/v*num-s.csv*
+where *num* is the *doc number* and *s* is the section number. The label is a reference printed 
+with the equation. Dual units may be specified.  Unit1 is required. Unit2 may be omitted using a 
+double dash. The decimal integer specifies the number of places after the decimals.
+
+    Syntax:
+	var [CALC] expression | unit1, unit2, decimal | label, num
+
+
+    Example:
+    b_1 [CALC] E_1 * 12.1*IN^2 | KIP, KN, 2 | ACI 318, num
+
+
+| API Scope | File Types | Doc Types |
+| :--- | :---: | :---: |
+| rv.V() | csv | txt, PDF, HTML | 

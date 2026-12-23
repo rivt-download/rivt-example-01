@@ -1,0 +1,35 @@
+`[OP]`
+------------
+
+A comparison operator [OP], evaluates a comparison expression and prints a message based on the result.
+Units and decimal specifies the printed units and decimal places. 
+The printed label is true-text if the comparison is true and false-text if false. 
+Parameters may be omitted using a double dash.
+
+    Syntax:  
+	a [OP] b | units, decimal, true-text, false-text | label
+        
+    Example:
+    a [>] 10 | --, 2, OK, NOT-OK | capacity check
+
+
+```	
+	Comparison operators [OP]:
+
+    ==	  Equal	x == y	
+    !=	  Not equal	x != y	
+    >	  Greater than	x > y	
+    <	  Less than	x < y	
+    >=	  Greater than or equal to x >= y	
+    <=	  Less than or equal to x <= y
+```
+
+| API Scope | File Types | Doc Types |
+| :--- | :---: | :---: |
+| rv.V() | rivt | txt, PDF, HTML |   
+
+
+
+
+
+

@@ -1,0 +1,24 @@
+`| IMAGE2 |`
+-----------------
+
+The | IMAGE2 | command reads PNG or JPEG files and centers them side by side in the doc. 
+The scale parameter is a decimal fraction of the page width. The *num* keyword assigns 
+a figure number. A double hyphen omits the parameter.
+
+Paths are relative to the rivt file. Two path aliases are provided. 
+
+*rvsrc = rvsrc/image/
+*rvstor = _rvstor/image/
+
+
+```
+    Syntax:
+        | IMAGE2 | relative path | caption1, caption2 scale1, scale2, *num*, *num*
+
+    Example:
+        | IMAGE2 | *rvsrc/file1.png, *rvsrc/file2.png | Map, Graph, 0.4, 0.3, num, num
+```
+
+| API Scope | File Types | Doc Types |
+| :--- | :---: | :---: |
+| rv.V(), rv.I() | PNG, JPG | PDF, HTML | 

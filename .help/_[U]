@@ -1,0 +1,21 @@
+**[9]** URL link
+-----------------------------------------
+
+Link to a an external site with optional link text. If the link text is 
+ommitted the url will be inserted as the link term.
+
+.. topic::  _[U] 
+
+    .. code-block:: text
+
+        Syntax:
+            text _[U] link label,external url |
+
+        Example:
+            text _[U]  github, https://www.github.com 
+
+   
+=========== ==========================
+API Scope     Insert, Values
+Doc Types     PDF, HTML
+=========== ==========================

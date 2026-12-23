@@ -1,0 +1,145 @@
+
+Project Folder
+---------------------------
+
+Required prefix in brackets.  Underscore indicates folder written by rivt.
+
+```
+    [rivt-]project-Label/             project folder       
+        ├── .help/                        help files
+        ├── .vscode/                      optional VSCode settings
+        ├── .git                          optional git repository
+        ├── README.txt                    rivt-generated text report                  
+        ├── [_rvpublic-reptname]/         rivt-generated public files
+            ├── rvsrc/                        author source files          
+            ├── rv-101-filename1.py           public rivt file
+            ├── rv-102-filename2.py           public rivt file       
+            ├── rv-201-filename3.py           public rivt file          
+             ...
+        ├── [rvreport-reptname]/          report folder               
+            ├── [rivt-report]-1.py            report generating script
+            ├── [rv101-]filename1.py          rivt file
+            ├── [rv102-]filename2.py          rivt file       
+            ├── [rv201-]filename3.py          rivt file          
+                ...
+            ├── [rvsrc]/                      author provided files and folders        
+                ├── [data]/                        tables, values and files    
+                    ├── conc-vals.txt 
+                    ├── steel-vals.csv                    
+                    ├── beam1.pdf    
+                    └── text.txt      
+                ├── [image]/                       images              
+                    ├── doc1.pdf   
+                    ├── favicon.png    
+                    ├── covlogo1.png    
+                    ├── runlogo1.png
+                    ├── fig1.png
+                    └── fig2.jpg                   
+                └── [script]/                     scripts
+                    ├── opensees.sh  
+                    ├── beam1.py    
+                    └── text.rst                                                        
+            ├── [_rvstor]/                    rivt-generated source files
+                ├── [dat]/                        value files
+                    ├── v101-1.csv
+                    └── v102-3.csv
+                ├── [img]/                         image files
+                    ├── rv202-5d.txt  
+                    ├── rv103-4t.txt                         
+                    └── rv301-2r.txt               
+                ├── [log]/                        log files
+                    ├── rv101-log.txt
+                    └── rv102-log.txt
+                └── [temp]/                        temp files
+                    └── rv101-label3.tex       
+            ├── [_published]/                  rivt-published docs and reports
+                ├── [docs]/                           html docs
+                    ├── html auxiliary folders    
+                    ├── index.html
+                    ├── rv101-filename1.html      
+                    ├── rv102-filename2.html                      
+                    ├── rv201-filename3.html                        
+                        ...     
+                ├── [pdfdocs]/                        pdf docs
+                    ├── pdf auxiliary folders     
+                    ├── report-title.pdf
+                    ├── rv101-filename1.pdf             
+                    ├── rv102-filename1.pdf             
+                    ├── rv201-filename3.pdf 
+                        ...  
+                └── [txtdocs]/                        text docs
+                    ├── report-title.txt
+                    ├── rv101-filename1.txt              
+                    ├── rv102-filename1.txt             
+                    ├── rv201-filename3.txt 
+                        ...
+            └── [_rstdocs]/                     rivt-generated rst files
+                ├── _downloads/                    
+                ├── _static/                                                       
+                ├── rv101-filename1.rst            
+                ├── rv102-filename2.rst                          
+                ├── rv201-filename3.rst          
+                    ...
+        ├── [rvhandbk-]book-Label/        rivt handbook folder              
+            ├── [_rstdocs]/                    rivt-generated rst files
+                ├── _downloads/                    
+                ├── _static/                                                       
+                ├── rv101-filename1.rst            
+                ├── rv102-filename2.rst                          
+                ├── rv201-filename3.rst          
+                  ...
+            ├── [_txtdocs]/                    txt docs and handbook
+                ├── pdf auxiliary folders     
+                ├── report-title.txt
+                ├── rv101-filename1.txt             
+                ├── rv102-filename1.txt             
+                ├── rv201-filename3.txt
+                  ...        
+            ├── [_pdfdocs]/                    pdf docs and handbook
+                ├── pdf auxiliary folders     
+                ├── report-title.pdf
+                ├── rv101-filename1.pdf             
+                ├── rv102-filename1.pdf             
+                ├── rv201-filename3.pdf
+                  ...
+            └── [_rvstor]/                     rivt-generated files
+                ├── [logs]/                           log files
+                    ├── rv101-log.txt
+                    └── rv102-log.txt
+                ├── [img]/                           sections not printed                    
+                    ├── rv202-5d.txt  
+                    ├── rv103-4t.txt                         
+                    └── rv301-2r.txt               
+                ├── [temp]/                           temp files
+                    └── rv101-label3.tex
+                ├── [dat]/                           values files
+                    ├── v101-2.csv
+                    └── v102-3.csv         
+                └── output.dat 
+            ├── [bk1-]folder name              handbook chapter
+                ├── [rv001-]filename1.py              rivt file          
+                ├── [rvsrc]/
+                    ├── [data]/                       tables and values    
+                        ├── conc-vals.txt 
+                        ├── steel-vals.csv              
+                        ├── v101-2.csv
+                        └── v102-3.csv         
+                    ├── [image]/                      images              
+                        ├── favicon.png    
+                        ├── covlogo1.png    
+                        ├── runlogo1.png
+                        └── fig1.png
+                    ├── [script]/                     scripts and shell commands
+                        ├── opensees.sh                   
+                        ├── beam1.py    
+                        └── text.rst  
+            ├── [bk2-]folder-name              handbook chapter
+                    ...        
+            └── [bk3-]folder-name              handbook chapter
+                    ...
+        └── [rvtool-]Tool-Label/            tool set folder              
+            ├── tool_launcher.py                interactive launcher
+            ├── cat1-tool1/                     tool one
+            ├── cat2-tool2/                     tool two
+            └── cat1-tool1/                     tool three
+```

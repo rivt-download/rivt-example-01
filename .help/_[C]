@@ -1,8 +1,8 @@
 
-_[C] Bold center text
--------------------------------------------
+`_[C]` 
+-----------
 
-Center line of text within the page margins.
+Center and bold line of text.
 
 .. topic:: _[C]
     

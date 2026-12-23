@@ -1,0 +1,48 @@
+`_[SCRIPT]`
+--------------------
+
+The _[SCRIPT] block executes code or processes text and returns objects used in a doc. 
+The type parameter specifies processing and requires a compatible
+compiler installation. The output object depends on the script type.
+
+	Syntax:
+		_[[SCRIPT]] type
+		script code
+		...
+		_[[END]]  
+
+	Example:
+		_[[SCRIPT]] PYTHON
+		print("Hello, World!")
+		_[[END]]
+
+
+For file objects four path variables are available:
+
+	data_stor_path   rvreport/_rvstor/data** or **_rvstor/image
+	image_stor_path  rvreport/_rvstor/data** or **_rvstor/image
+	data_src_path    rvreport/rvsrc/data** or **_rvstor/image
+	image_src_path   rvreport-.../_rvstor/data** or **_rvstor/image
+
+For PYTHON scripts the PRINT function writes the string argument to the doc.
+
+| script type | description | output |
+| :--- | :---: | :---: |
+| PYTHON  | Python script | determined by script |
+| RUBY    | Ruby script | determined by script |
+| MERMAID | Mermaid diagram | Mermaid file |
+| LATEX   | LaTeX code | inserts into doc |
+| SPHINX  | Sphinx reStructuredText | inserts into doc |
+| RST     | reStructuredText markup | inserts into doc |
+| HTML    | HTML markup | inserts into doc |
+| text    | literal text | inserts into doc |
+| bold    | bold text | inserts into doc |
+| italic  | italic text | inserts into doc |
+| indentn | indent n spaces | inserts into doc |
+| python  | formatted Python code | inserts into doc |
+| ruby    | formatted Ruby code | inserts into doc |
+
+
+| API Scope | File Types | Doc Types |
+| :--- | :---: | :---: |
+| rv.R() | -- | txt, PDF, HTML | 

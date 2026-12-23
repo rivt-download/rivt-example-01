@@ -3,3 +3,24 @@ Table Title
 
 The _[T] inserts a table title and number.
 
+
+**[11]** Table number
+------------------------------------------
+
+    Label and number tables.
+
+.. topic:: _[T]
+
+    .. code-block:: text
+
+        Syntax:
+            Table Title  _[T]
+
+        Example:
+            A New Table _[T]
+
+
+=========== ==========================
+API Scope     Insert
+Doc Types     text, PDF, HTML
+=========== ==========================
