@@ -203,7 +203,7 @@ rv.D("""End Notes
     in rvsrc/script. Published files are written to sub-folders of the
     _published folder. 
 
-    | PUBLISH | Example 1 - Typical rivt doc | docsettings.ini | html
+    | PUBLISH | Example 1 - Typical rivt doc | docsettings.ini | pdf
 
     A README.md version of the doc or report is always written to the
     rivt-project and _rvpublic folders. The README is automatically displayed

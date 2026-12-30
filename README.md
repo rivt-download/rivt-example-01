@@ -1,9 +1,9 @@
 
 --------------------------------------------------------------------------------
-| rivt | Example 1 - Typical rivt doc | R Holland | v-1.0.0a20 | 2026-12-30 - 03:13AM
+| rivt | Example 1 - Typical rivt doc | R Holland | v-1.0.0a20 | 2026-12-30 - 03:36AM
 --------------------------------------------------------------------------------
 
-# **0.1-1** | Overview and Load Effects
+## **0.1-1** | Overview and Load Effects
 
 The rv.I() API inserts static resources including text, equations and
 images.
@@ -33,7 +33,7 @@ Load factors are from ASCE 7-05  \`\[0.1.1\]-2\`\_  .
 
 ---
 
-# **0.1-2** | Loads and Geometry
+## **0.1-2** | Loads and Geometry
 
 The rv.V() API evaluates rivt values, equations and functions.
 
@@ -70,7 +70,7 @@ This command reads definitions from a file.
 
 This command reads and inserts an image.
 
-![](../rvsrc/../rvsrc/image/beam1.png)
+![](../rvsrc/image/beam1.png)
 
 ***Fig. 2.1** - Beam Diagram*
 
@@ -88,12 +88,12 @@ dl₁ = 1.2⋅(D₄ + spc₁⋅(D₁ + D₂ + D₃))
 
 dl₁ = 3.64 kip_ft     [dl₁] = 53.09 kN_m   | Dead load [ASCE7-05 2.3.2]
 
-D₄                  D₂            D₁            spc₁          D₃
-——————————————————  ————————————  ————————————  ————————————  —————————————
-3.00 kip_ft         2.10 lbf_ft2  3.80 lbf_ft2  2.00 ft       10.00 lbf_ft2
-—————               —————         —————         —————         —————
-fixed machinery DL  plywood DL    joists DL     beam spacing  partitions DL
-——————————————————  ————————————  ————————————  ————————————  —————————————
+D₃             spc₁          D₂            D₄                  D₁
+—————————————  ————————————  ————————————  ——————————————————  ————————————
+10.00 lbf_ft2  2.00 ft       2.10 lbf_ft2  3.00 kip_ft         3.80 lbf_ft2
+—————          —————         —————         —————               —————
+partitions DL  beam spacing  plywood DL    fixed machinery DL  joists DL
+—————————————  ————————————  ————————————  ——————————————————  ————————————
 ```
 
 &nbsp;
@@ -105,12 +105,12 @@ ll₁ = 1.6⋅L₁⋅spc₁
 
 ll₁ = 0.13 kip_ft     [ll₁] = 1.87 kN_m   | Live load [ASCE7-05 2.3.2]
 
-L₁             spc₁
-—————————————  ————————————
-40.00 lbf_ft2  2.00 ft
-—————          —————
-ASCE7-O5 LL    beam spacing
-—————————————  ————————————
+spc₁          L₁
+————————————  —————————————
+2.00 ft       40.00 lbf_ft2
+—————         —————
+beam spacing  ASCE7-O5 LL
+————————————  —————————————
 ```
 
 &nbsp;
@@ -122,11 +122,11 @@ ASCE7-O5 LL    beam spacing
 
 ω₁ = 3.77 kip_ft     [ω₁] = 54.96 kN_m   | Total load [ASCE7-05 2.3.2]
 
-ll₁                  dl₁
+dl₁                  ll₁
 ———————————————————  ———————————————————
-128.00 ft·lbf_ft2    3.64 kip_ft
+3.64 kip_ft          128.00 ft·lbf_ft2
 —————                —————
-Live load [ASCE7-05  Dead load [ASCE7-05
+Dead load [ASCE7-05  Live load [ASCE7-05
 2.3.2]               2.3.2]
 ———————————————————  ———————————————————
 ```
@@ -134,7 +134,7 @@ Live load [ASCE7-05  Dead load [ASCE7-05
 
 ---
 
-# **0.1-3** | Beam Response
+## **0.1-3** | Beam Response
 
 The FUNCTION command imports functions from a Python file and generates a
 summary table.  Once imported they may be invoked in EVAL assignments using
@@ -162,11 +162,11 @@ modulus₁ = rectmod(b₁, h₁)
 
 modulus₁ = 540.00 in3     [modulus₁] = 8849.01 cm3   | rectangle - S (sectprop.py)
 
-h₁          b₁
+b₁          h₁
 ——————————  ——————————
-18.00 inch  10.00 inch
+10.00 inch  18.00 inch
 —————       —————
-beam depth  beam width
+beam width  beam depth
 ——————————  ——————————
 ```
 
@@ -179,17 +179,17 @@ inertia₁ = rectinertia(b₁, h₁)
 
 inertia₁ = 4860.0 in4     [inertia₁] = 202288.5 cm4   | rectangle - I (sectprop.py)
 
-h₁          b₁
+b₁          h₁
 ——————————  ——————————
-18.0 inch   10.0 inch
+10.0 inch   18.0 inch
 —————       —————
-beam depth  beam width
+beam width  beam depth
 ——————————  ——————————
 ```
 
 |  |  |
 | --- | --- |
-| ![](../rvsrc/../rvsrc/image/ss-beam2.png)<br>***Fig. 3.1 -** Moment diagram* | ![](../rvsrc/../rvsrc/image/ss-beam1.png)<br>***Fig. 3.2 -** Deflection diagram* |
+| ![](../rvsrc/image/ss-beam2.png)<br>***Fig. 3.1 -** Moment diagram* | ![](../rvsrc/image/ss-beam1.png)<br>***Fig. 3.2 -** Deflection diagram* |
 
 &nbsp;
 
@@ -217,13 +217,13 @@ m₁ = ────────
 
 m₁ = 120.52 ftkips     [m₁] = 163.40 mkN   | Mid-span UDL moment
 
-ω₁                    spn₁
-————————————————————  —————————
-3.77 kip_ft           16.00 ft
-—————                 —————
-Total load [ASCE7-05  beam span
-2.3.2]                -
-————————————————————  —————————
+spn₁       ω₁
+—————————  ————————————————————
+16.00 ft   3.77 kip_ft
+—————      —————
+beam span  Total load [ASCE7-05
+-          2.3.2]
+—————————  ————————————————————
 ```
 
 &nbsp;
@@ -276,27 +276,27 @@ Maximum deflection \_\[B\]
 
 δ₁ = 0.04 inch     [δ₁] = 1.00 mm   | mid-span deflection (sectprop.py)
 
-spn₁       ω₁                    inertia₁       E₁
-—————————  ————————————————————  —————————————  ————————————————
-16.00 ft   3.77 kip_ft           4860.00 inch4  29000.00 kip_in2
-—————      —————                 —————          —————
-beam span  Total load [ASCE7-05  rectangle - I  modulus of
--          2.3.2]                (sectprop.py)  elasticity
-—————————  ————————————————————  —————————————  ————————————————
+spn₁       E₁                ω₁                    inertia₁
+—————————  ————————————————  ————————————————————  —————————————
+16.00 ft   29000.00 kip_in2  3.77 kip_ft           4860.00 inch4
+—————      —————             —————                 —————
+beam span  modulus of        Total load [ASCE7-05  rectangle - I
+-          elasticity        2.3.2]                (sectprop.py)
+—————————  ————————————————  ————————————————————  —————————————
 ```
 
 The following rv.R() API is merged. It runs a script from the rvsrc/script
 folder and dynamically generates a plot that is inserted in a merged rv.I()
 IMAGE command. The processing details of rv.R() are determined by the script
 type. The namespace is specified in the comment headers.
-![](../rvsrc/../_rvstor/img/bm_deflect.png)
+![](../_rvstor/img/bm_deflect.png)
 
 ***Fig. 3.1** - Deflection vs. Span*
 &nbsp;
 
 ---
 
-# **0.1-4** | End Notes
+## **0.1-4** | End Notes
 > - **\[0.1.1\]-1**
 >
 >   "Euler–Bernoulli beam theory", Wikipedia, Wikimedia Foundation.https://en.wikipedia.org/wiki/Euler_Bernoulli_beam_theory.\[Online\] \[Accessed: Jun. 15, 2026\].

@@ -1,5 +1,123 @@
-**Example 1 - Typical rivt doc**
-================================================================================
+.. |s| unicode:: 0xA0 
+
+
+
+.. |blklogo| image:: ./_static/logo2.png
+   :width: 150px
+   :align: bottom
+   :alt: running logo
+
+
+    
+.. header::
+    .. list-table::
+        :class: header-box
+        :align: left
+        :widths: 90 10
+        
+        * - **Example 1 - Typical rivt doc** - v1.0.0a20 |s| |s| |s| |s|  **###Section###**
+          - p. **###Page###**   
+
+          
+
+.. footer:: 
+    .. list-table::
+        :class: footer-box
+        :align: left
+        :widths: 50 30 20
+        
+        * - 2026-12-30 |s| |s| |s| **|** |s| |s| |s| R Holland        
+          - **rivt**        
+          - |blklogo|
+
+.. role:: cite
+   :class: citation-reference
+
+.. role:: btext
+   :class: big-text
+
+.. role:: mtext
+    :class: medium-text
+
+.. role:: stext
+    :class: small-text
+
+.. role:: mbtext
+   :class: medbold-text
+
+.. role:: ttext
+   :class: tiny-text
+
+                  
+
+|
+|
+|
+|
+        
+.. image:: _static/logo1.png
+   :width: 30%
+   :align: center
+   :alt: cover logo
+
+|
+|
+|
+|
+|
+
+.. rst-class:: center
+
+    :mtext:`UDL Beam`
+
+|
+
+.. rst-class:: center
+
+    :btext:`Example 1 - Typical rivt doc`
+    
+|
+|
+|
+|
+|
+
+
+.. rst-class:: center
+
+    :mtext:`Single Doc Report`
+
+|
+
+.. rst-class:: center
+
+    :stext:`proj. 0001`
+
+   
+
+.. raw:: pdf
+
+   PageBreak noHead
+
+
+.. list-table::
+    :class: header-box
+    :align: left
+    :widths: 80 20
+
+    * - **Example 1 - Typical rivt doc**
+      - v-1.0.0a20        
+
+|
+
+.. contents:: Table of Contents 
+  :depth: 2
+
+  
+.. raw:: pdf
+ 
+   PageBreak mainPage
+   SetPageCounter 1
 
 
 
@@ -119,12 +237,12 @@ Uniform Distributed Loads _[C]
 
            dl₁ = 3.64 kip_ft     [dl₁] = 53.09 kN_m   | Dead load [ASCE7-05 2.3.2]
 
-           D₄                  D₂            D₁            spc₁          D₃
-           ——————————————————  ————————————  ————————————  ————————————  —————————————
-           3.00 kip_ft         2.10 lbf_ft2  3.80 lbf_ft2  2.00 ft       10.00 lbf_ft2
-           —————               —————         —————         —————         —————
-           fixed machinery DL  plywood DL    joists DL     beam spacing  partitions DL
-           ——————————————————  ————————————  ————————————  ————————————  —————————————
+           D₃             spc₁          D₂            D₄                  D₁
+           —————————————  ————————————  ————————————  ——————————————————  ————————————
+           10.00 lbf_ft2  2.00 ft       2.10 lbf_ft2  3.00 kip_ft         3.80 lbf_ft2
+           —————          —————         —————         —————               —————
+           partitions DL  beam spacing  plywood DL    fixed machinery DL  joists DL
+           —————————————  ————————————  ————————————  ——————————————————  ————————————
 
 
  
@@ -141,12 +259,12 @@ Uniform Distributed Loads _[C]
 
            ll₁ = 0.13 kip_ft     [ll₁] = 1.87 kN_m   | Live load [ASCE7-05 2.3.2]
 
-           L₁             spc₁
-           —————————————  ————————————
-           40.00 lbf_ft2  2.00 ft
-           —————          —————
-           ASCE7-O5 LL    beam spacing
-           —————————————  ————————————
+           spc₁          L₁
+           ————————————  —————————————
+           2.00 ft       40.00 lbf_ft2
+           —————         —————
+           beam spacing  ASCE7-O5 LL
+           ————————————  —————————————
 
 
  
@@ -163,11 +281,11 @@ Uniform Distributed Loads _[C]
 
            ω₁ = 3.77 kip_ft     [ω₁] = 54.96 kN_m   | Total load [ASCE7-05 2.3.2]
 
-           ll₁                  dl₁
+           dl₁                  ll₁
            ———————————————————  ———————————————————
-           128.00 ft·lbf_ft2    3.64 kip_ft
+           3.64 kip_ft          128.00 ft·lbf_ft2
            —————                —————
-           Live load [ASCE7-05  Dead load [ASCE7-05
+           Dead load [ASCE7-05  Live load [ASCE7-05
            2.3.2]               2.3.2]
            ———————————————————  ———————————————————
 
@@ -222,11 +340,11 @@ Formatting parameters are similar to definitions.
 
            modulus₁ = 540.00 in3     [modulus₁] = 8849.01 cm3   | rectangle - S (sectprop.py)
 
-           h₁          b₁
+           b₁          h₁
            ——————————  ——————————
-           18.00 inch  10.00 inch
+           10.00 inch  18.00 inch
            —————       —————
-           beam depth  beam width
+           beam width  beam depth
            ——————————  ——————————
 
 
@@ -244,11 +362,11 @@ Formatting parameters are similar to definitions.
 
            inertia₁ = 4860.0 in4     [inertia₁] = 202288.5 cm4   | rectangle - I (sectprop.py)
 
-           h₁          b₁
+           b₁          h₁
            ——————————  ——————————
-           18.0 inch   10.0 inch
+           10.0 inch   18.0 inch
            —————       —————
-           beam depth  beam width
+           beam width  beam depth
            ——————————  ——————————
 
 
@@ -304,13 +422,13 @@ Maximum bending _[B]
 
            m₁ = 120.52 ftkips     [m₁] = 163.40 mkN   | Mid-span UDL moment
 
-           ω₁                    spn₁
-           ————————————————————  —————————
-           3.77 kip_ft           16.00 ft
-           —————                 —————
-           Total load [ASCE7-05  beam span
-           2.3.2]                -
-           ————————————————————  —————————
+           spn₁       ω₁
+           —————————  ————————————————————
+           16.00 ft   3.77 kip_ft
+           —————      —————
+           beam span  Total load [ASCE7-05
+           -          2.3.2]
+           —————————  ————————————————————
 
 
 
@@ -372,13 +490,13 @@ Maximum deflection _[B]
 
            δ₁ = 0.04 inch     [δ₁] = 1.00 mm   | mid-span deflection (sectprop.py)
 
-           spn₁       ω₁                    inertia₁       E₁
-           —————————  ————————————————————  —————————————  ————————————————
-           16.00 ft   3.77 kip_ft           4860.00 inch4  29000.00 kip_in2
-           —————      —————                 —————          —————
-           beam span  Total load [ASCE7-05  rectangle - I  modulus of
-           -          2.3.2]                (sectprop.py)  elasticity
-           —————————  ————————————————————  —————————————  ————————————————
+           spn₁       E₁                ω₁                    inertia₁
+           —————————  ————————————————  ————————————————————  —————————————
+           16.00 ft   29000.00 kip_in2  3.77 kip_ft           4860.00 inch4
+           —————      —————             —————                 —————
+           beam span  modulus of        Total load [ASCE7-05  rectangle - I
+           -          elasticity        2.3.2]                (sectprop.py)
+           —————————  ————————————————  ————————————————————  —————————————
 
 
  
