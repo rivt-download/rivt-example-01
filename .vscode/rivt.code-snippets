@@ -18,17 +18,6 @@
             "    \"\"\")"
         ]
     },
-    "API Runx( rvr2 )": {
-        "prefix": "rvr2",
-        "description": "API Run",
-        "scope": "python",
-        "body": [
-            "rv.R(\"\"\"${1:label} | ${2:shmpn} | ${3:file}",
-            "",
-            "    ${0:text}",
-            "    \"\"\")"
-        ]
-    },
     "API Insert ( rvi )": {
         "prefix": "rvi",
         "description": "Min Insert API",
@@ -80,17 +69,6 @@
         "scope": "python",
         "body": [
             "rv.T(\"\"\"${1:label}",
-            "    ",
-            "    ${0:text} ",
-            "    \"\"\")"
-        ]
-    },
-    "API Text ( rvt2 )": {
-        "prefix": "rvt2",
-        "description": "Task API",
-        "scope": "python",
-        "body": [
-            "rv.T(\"\"\"${1:label} | ${2:shmpn} |  ${3:file}",
             "    ",
             "    ${0:text} ",
             "    \"\"\")"

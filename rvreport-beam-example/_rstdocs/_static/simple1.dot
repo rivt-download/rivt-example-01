@@ -1,0 +1,6 @@
+digraph SimpleFlow {
+    // Define connections (nodes are created automatically)
+    Starty -> Process -> End;
+    Process -> Error;
+    Error -> Process;
+}

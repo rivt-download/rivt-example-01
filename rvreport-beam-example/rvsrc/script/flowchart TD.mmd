@@ -1,0 +1,7 @@
+flowchart TD
+    A[Visit store] --> B{Ready to checkout?}
+    B -->|No| A
+    B -->|Yes| C[Enter payment]
+    C --> D{Approved?}
+    D -->|Yes| E[Confirm order]
+    D -->|No| F[Show error]

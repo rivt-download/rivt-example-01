@@ -1,9 +1,21 @@
 `_[SCRIPT]`
 --------------------
 
-The _[SCRIPT] block executes code or processes text and returns objects used in a doc. 
-The type parameter specifies processing and requires a compatible
-compiler installation. The output object depends on the script type.
+The _[SCRIPT] block processes text or scripts and returns text or image data for
+docs. The type parameter specifies processing and output. Scripts import the
+rivt namespace but are executed in an isolated namespace defined by the first 
+word of the section title.
+
+For Python scripts the **print** function inserts text into the doc.  The name
+space also includes built-in variables for convenience.
+
+| Built-in variable | value | notes |
+| :--- | :---: | :---: |
+| data_src_path   | ../rvsrc/data    | abs path to data  |
+| image_src_path  | ../rvsrc/image   | abs path to image |
+| data_stor_path  | ../_rvstor/dat   | abs path to dat   |
+| image_stor_path |  ../_rvstor/img  | abs path to img   |
+
 
 	Syntax:
 		_[[SCRIPT]] type
@@ -17,30 +29,19 @@ compiler installation. The output object depends on the script type.
 		_[[END]]
 
 
-For file objects four path variables are available:
-
-	data_stor_path   rvreport/_rvstor/data** or **_rvstor/image
-	image_stor_path  rvreport/_rvstor/data** or **_rvstor/image
-	data_src_path    rvreport/rvsrc/data** or **_rvstor/image
-	image_src_path   rvreport-.../_rvstor/data** or **_rvstor/image
-
-For PYTHON scripts the PRINT function writes the string argument to the doc.
-
 | script type | description | output |
 | :--- | :---: | :---: |
 | PYTHON  | Python script | determined by script |
-| RUBY    | Ruby script | determined by script |
-| MERMAID | Mermaid diagram | Mermaid file |
-| LATEX   | LaTeX code | inserts into doc |
-| SPHINX  | Sphinx reStructuredText | inserts into doc |
-| RST     | reStructuredText markup | inserts into doc |
-| HTML    | HTML markup | inserts into doc |
-| text    | literal text | inserts into doc |
-| bold    | bold text | inserts into doc |
-| italic  | italic text | inserts into doc |
-| indentn | indent n spaces | inserts into doc |
-| python  | formatted Python code | inserts into doc |
-| ruby    | formatted Ruby code | inserts into doc |
+| LATEX   | LaTeX code | insert into doc - requires LateX |
+| RST     | reStructuredText markup | insert into doc |
+| SPHINX  | Sphinx reStructuredText | insert into doc |
+| HTML    | HTML markup | insert into doc |
+| text    | literal text | insert into doc |
+| wrapn   | wrap and indent n | insert into doc |
+| boldn   | bold and indent n | insert into doc |
+| italicn | italic and indent n | insert into doc |
+| python  | print formatted Python code | insert into doc |
+| ruby    | print formatted Ruby code | insert into doc |
 
 
 | API Scope | File Types | Doc Types |

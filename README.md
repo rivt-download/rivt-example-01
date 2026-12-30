@@ -1,0 +1,305 @@
+
+--------------------------------------------------------------------------------
+| rivt | Example 1 - Typical rivt doc | R Holland | v-1.0.0a20 | 2026-12-30 - 03:13AM
+--------------------------------------------------------------------------------
+
+# **0.1-1** | Overview and Load Effects
+
+The rv.I() API inserts static resources including text, equations and
+images.
+
+This example calculates the maximum stress and deflection in a simply
+supported, uniformly loaded beam  \`\[0.1.1\]-1\`\_  .  It is organized in sections with
+the section title provided in the API header.
+
+When cell labels are inserted with ctrl+alt+C (cursor in the section title),
+the navigation panel to the left is populated and can be used to navigate
+and incrementally run sections of the file during development. Sections can
+be folded using buttons on the action bar at the bottom of the screen.
+
+The file may be published as a text, PDF or HTML doc by changing the doc
+type in the Doc API - rv.D() located at the end of the file.
+
+**Table 1.1**: Load Effects
+
+| Equation No. | Load Combination |
+| --- | --- |
+| 16-1 | 1.4(D+F) |
+| 16-2 | 1.2(D+F+T) + 1.6(L+H) + 0.5(Lr or S or R) |
+| 16-3 | 1.2(D+F+T) + 1.6(Lr or S or R) + (f1L or 0.8W) |
+
+Load factors are from ASCE 7-05  \`\[0.1.1\]-2\`\_  .
+&nbsp;
+
+---
+
+# **0.1-2** | Loads and Geometry
+
+The rv.V() API evaluates rivt values, equations and functions.
+
+The IS assignment defines variable values with units and formatting.
+Variable naming conventions use an underscore_number (subscript) to
+maintain unique variables. Units with underscore signify denominators. For
+a list of built-ins right click on -> stdunits .
+
+When variable definitions are grouped they are formatted into a doc table.
+
+**Table 2.1**: Define Unit Loads
+
+| variable | value | \[value\] | description |
+| --- | --- | --- | --- |
+| D_1 | 3.80 lbf_ft2 | 0.18 kPA | joists DL |
+| D_2 | 2.10 lbf_ft2 | 0.10 kPA | plywood DL |
+| D_3 | 10.00 lbf_ft2 | 0.48 kPA | partitions DL |
+| D_4 | 3.00 kip_ft | 43.78 kN_m | fixed machinery DL |
+| L_1 | 40.00 lbf_ft2 | 1.92 kPA | ASCE7-O5 LL |
+| b_1 | 10.00 inch | 254.00 mm | beam width |
+| h_1 | 18.00 inch | 457.20 mm | beam depth |
+| E_1 | 29000.00 kip_in2 | 199947.96 MPA | modulus of elasticity |
+| Fb_1 | 20000.00 lbf_in2 | 137.90 MPA | allowable stress |
+
+This command reads definitions from a file.
+|
+
+**Table 2.2**: Beam Geometrydata/beam1.csv
+
+| variable | value | \[value\] | description |
+| --- | --- | --- | --- |
+| spc_1 | 2.00 ft | 0.61 m | beam spacing |
+| spn_1 | 16.00 ft | 4.88 m | beam span |
+
+This command reads and inserts an image.
+
+![](../rvsrc/../rvsrc/image/beam1.png)
+
+***Fig. 2.1** - Beam Diagram*
+
+The CALC assignment evaluates equations with variables. Formatting
+parameters are similar to definitions.
+
+Uniform Distributed Loads \_\[C\]
+
+&nbsp;
+
+**Eq. 2.1:**  Dead load \[ASCE7-05 2.3.2\]
+
+```text
+dl₁ = 1.2⋅(D₄ + spc₁⋅(D₁ + D₂ + D₃))
+
+dl₁ = 3.64 kip_ft     [dl₁] = 53.09 kN_m   | Dead load [ASCE7-05 2.3.2]
+
+D₄                  D₂            D₁            spc₁          D₃
+——————————————————  ————————————  ————————————  ————————————  —————————————
+3.00 kip_ft         2.10 lbf_ft2  3.80 lbf_ft2  2.00 ft       10.00 lbf_ft2
+—————               —————         —————         —————         —————
+fixed machinery DL  plywood DL    joists DL     beam spacing  partitions DL
+——————————————————  ————————————  ————————————  ————————————  —————————————
+```
+
+&nbsp;
+
+**Eq. 2.2:**  Live load \[ASCE7-05 2.3.2\]
+
+```text
+ll₁ = 1.6⋅L₁⋅spc₁
+
+ll₁ = 0.13 kip_ft     [ll₁] = 1.87 kN_m   | Live load [ASCE7-05 2.3.2]
+
+L₁             spc₁
+—————————————  ————————————
+40.00 lbf_ft2  2.00 ft
+—————          —————
+ASCE7-O5 LL    beam spacing
+—————————————  ————————————
+```
+
+&nbsp;
+
+**Eq. 2.3:**  Total load \[ASCE7-05 2.3.2\]
+
+```text
+ω₁ = dl₁ + ll₁
+
+ω₁ = 3.77 kip_ft     [ω₁] = 54.96 kN_m   | Total load [ASCE7-05 2.3.2]
+
+ll₁                  dl₁
+———————————————————  ———————————————————
+128.00 ft·lbf_ft2    3.64 kip_ft
+—————                —————
+Live load [ASCE7-05  Dead load [ASCE7-05
+2.3.2]               2.3.2]
+———————————————————  ———————————————————
+```
+&nbsp;
+
+---
+
+# **0.1-3** | Beam Response
+
+The FUNCTION command imports functions from a Python file and generates a
+summary table.  Once imported they may be invoked in EVAL assignments using
+previously defined values as arguments. In this exammple the functions
+calculate section properties, moments and deflections. The function file,
+(or any file), can be opened with alt+p when the cursor is in the file name.
+
+**Table 3.1**: Beam functions (sectprop.py)
+
+| Function | Docstring |
+| --- | --- |
+| rectmod(b, d) | section modulus of rectangle |
+| rectinertia(b, d) | moment of inertia of rectangle |
+| midspan_delta(ln, w, e, i) | mid-span deflection of simply supported beam with UDL |
+
+The EVAL assignment evaluates a function using previously defined variables.
+Formatting parameters are similar to definitions.
+
+&nbsp;
+
+**Eq. 3.2:**  rectangle - S (sectprop.py)
+
+```text
+modulus₁ = rectmod(b₁, h₁)
+
+modulus₁ = 540.00 in3     [modulus₁] = 8849.01 cm3   | rectangle - S (sectprop.py)
+
+h₁          b₁
+——————————  ——————————
+18.00 inch  10.00 inch
+—————       —————
+beam depth  beam width
+——————————  ——————————
+```
+
+&nbsp;
+
+**Eq. 3.3:**  rectangle - I (sectprop.py)
+
+```text
+inertia₁ = rectinertia(b₁, h₁)
+
+inertia₁ = 4860.0 in4     [inertia₁] = 202288.5 cm4   | rectangle - I (sectprop.py)
+
+h₁          b₁
+——————————  ——————————
+18.0 inch   10.0 inch
+—————       —————
+beam depth  beam width
+——————————  ——————————
+```
+
+|  |  |
+| --- | --- |
+| ![](../rvsrc/../rvsrc/image/ss-beam2.png)<br>***Fig. 3.1 -** Moment diagram* | ![](../rvsrc/../rvsrc/image/ss-beam1.png)<br>***Fig. 3.2 -** Deflection diagram* |
+
+&nbsp;
+
+**Eq.3.4:**
+
+```text
+     M₁
+σ₁ = ──
+     S₁
+```
+
+The following equations calculate, evaluate and compare values.
+
+Maximum bending \_\[B\]
+
+&nbsp;
+
+**Eq. 3.4:**  Mid-span UDL moment
+
+```text
+            2
+     ω₁⋅spn₁
+m₁ = ────────
+        8
+
+m₁ = 120.52 ftkips     [m₁] = 163.40 mkN   | Mid-span UDL moment
+
+ω₁                    spn₁
+————————————————————  —————————
+3.77 kip_ft           16.00 ft
+—————                 —————
+Total load [ASCE7-05  beam span
+2.3.2]                -
+————————————————————  —————————
+```
+
+&nbsp;
+
+**Eq. 3.5:**  Bending stress
+
+```text
+         m₁
+fb₁ = ────────
+      modulus₁
+
+fb₁ = 2678.2 lbf_in2     [fb₁] = 18.5 MPA   | Bending stress
+
+m₁                   modulus₁
+———————————————————  —————————————
+120.5 ft2·kip_ft     540.0 inch3
+—————                —————
+Mid-span UDL moment  rectangle - S
+-                    (sectprop.py)
+———————————————————  —————————————
+```
+
+Comparison assignments evaluate to true or false and provide corresponding
+output text. For the comparison operator help file open \[ compare \].
+
+Check stress ratio \_\[B\]
+
+&nbsp;\
+&nbsp;
+
+**Eq.3.7:** Stress ratio
+
+```text
+▮ fb₁ < Fb₁
+▮
+▮ [1] fb₁       [2] Fb₁        ratio [1]/[2]    check    reference
+▮ ————————————  —————————————  ———————————————  ———————  ————————————
+▮ 2.68 kip_in2  20.00 kip_in2  0.13             OK       Stress ratio
+▮ ————————————  —————————————  ———————————————  ———————  ————————————
+```
+
+Maximum deflection \_\[B\]
+
+&nbsp;
+
+**Eq. 3.8:**  mid-span deflection (sectprop.py)
+
+```text
+δ₁ = midspan_δ(spn₁, ω₁, E₁, inertia₁)
+
+δ₁ = 0.04 inch     [δ₁] = 1.00 mm   | mid-span deflection (sectprop.py)
+
+spn₁       ω₁                    inertia₁       E₁
+—————————  ————————————————————  —————————————  ————————————————
+16.00 ft   3.77 kip_ft           4860.00 inch4  29000.00 kip_in2
+—————      —————                 —————          —————
+beam span  Total load [ASCE7-05  rectangle - I  modulus of
+-          2.3.2]                (sectprop.py)  elasticity
+—————————  ————————————————————  —————————————  ————————————————
+```
+
+The following rv.R() API is merged. It runs a script from the rvsrc/script
+folder and dynamically generates a plot that is inserted in a merged rv.I()
+IMAGE command. The processing details of rv.R() are determined by the script
+type. The namespace is specified in the comment headers.
+![](../rvsrc/../_rvstor/img/bm_deflect.png)
+
+***Fig. 3.1** - Deflection vs. Span*
+&nbsp;
+
+---
+
+# **0.1-4** | End Notes
+> - **\[0.1.1\]-1**
+>
+>   "Euler–Bernoulli beam theory", Wikipedia, Wikimedia Foundation.https://en.wikipedia.org/wiki/Euler_Bernoulli_beam_theory.\[Online\] \[Accessed: Jun. 15, 2026\].
+> - **\[0.1.1\]-2**
+>
+>   ASCE/SEI 7-05, Minimum Design Loads for Buildings and Other Structures,American Society of Civil Engineers, 2005.

@@ -4,10 +4,10 @@ from pathlib import Path
 
 sys.path.append(str(Path(".").resolve()))
 
-project = "Example 1 - rivt Doc"
+project = "Example 1 - Typical rivt doc"
 copyright = "--"
 author = "self.R Holland"
-release = "1.0.0a17"
+release = "1.0.0a20"
 
 extensions = [
     "sphinx.ext.githubpages",

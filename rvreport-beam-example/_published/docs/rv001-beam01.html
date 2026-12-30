@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" sizes="16x16" href="_static/favicon-16x16.png" type="image/png">
     <link rel="icon" sizes="32x32" href="_static/favicon-32x32.png" type="image/png">
-    <title>Example 1 - rivt Doc &#8212;  </title>
+    <title>Example 1 - Typical rivt doc &#8212;  </title>
   
   
   
@@ -27,8 +27,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
@@ -38,14 +38,14 @@
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0e429f5b" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=96ca68dc"></script>
+    <script src="_static/documentation_options.js?v=f01388dd"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -290,30 +290,23 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="example-1-rivt-doc">
-<h1><strong>Example 1 - rivt Doc</strong><a class="headerlink" href="#example-1-rivt-doc" title="Link to this heading">#</a></h1>
+  <section id="example-1-typical-rivt-doc">
+<h1><strong>Example 1 - Typical rivt doc</strong><a class="headerlink" href="#example-1-typical-rivt-doc" title="Link to this heading">#</a></h1>
 </section>
-<section id="summary-and-loads">
-<span id="id1"></span><h1><strong>0.1-1</strong> | Summary and Loads<a class="headerlink" href="#summary-and-loads" title="Link to this heading">#</a></h1>
-<p>This rivt file example calculates the maximum stress and deflection in a
-simply supported, uniformly loaded beam using E-B theory  <a class="reference internal" href="#id5">[0.1.1]-1</a>. It also
-serves as an annotated example of a single rivt doc with multiple sections
-that is not part of a report.</p>
-<p>The example illustrates the use of some of the most common API functions,
-commands and tags. Further details are provided in the
-<a class="reference external" href="https://www.rivt.info" rel="noreferrer" target="_blank">rivt user manual</a> .</p>
-<p>The file may be formatted as a text, PDF or HTML doc by changing the type
-parameter in the Doc API | PUBLISH | command at the end of each
-rivt file (rv.D()). Published files are found in the
-_published folder.</p>
-<hr class="docutils" />
-<section id="load-combinations">
-<span id="id2"></span><h2><strong>0.1-2</strong> | Load Combinations<a class="headerlink" href="#load-combinations" title="Link to this heading">#</a></h2>
-<p>Dead and live loads effects are taken from ASCE 7-05  <a class="reference internal" href="#id6">[0.1.2]-2</a></p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Table 2.1:</strong> Load Effects (stored: t001-1.csv)</p>
+<section id="overview-and-load-effects">
+<span id="id1"></span><h1><strong>0.1-1</strong> | Overview and Load Effects<a class="headerlink" href="#overview-and-load-effects" title="Link to this heading">#</a></h1>
+<p>The rv.I() API inserts static resources including text, equations and
+images.</p>
+<p>This example calculates the maximum stress and deflection in a simply
+supported, uniformly loaded beam  <a class="reference internal" href="#id5">[0.1.1]-1</a>  .  It is organized in sections with
+the section title provided in the API header.</p>
+<p>When cell labels are inserted with ctrl+alt+C (cursor in the section title),
+the navigation panel to the left is populated and can be used to navigate
+and incrementally run sections of the file during development. Sections can
+be folded using buttons on the action bar at the bottom of the screen.</p>
+<p>The file may be published as a text, PDF or HTML doc by changing the doc
+type in the Doc API - rv.D() located at the end of the file.</p>
+<p><strong>Table 1.1</strong>: Load Effects</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Equation No.</p></th>
@@ -333,14 +326,20 @@ _published folder.</p>
 </tbody>
 </table>
 </div>
-</section>
+<p>Load factors are from ASCE 7-05  <a class="reference internal" href="#id6">[0.1.1]-2</a>  .</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
 <hr class="docutils" />
 <section id="loads-and-geometry">
-<span id="id3"></span><h2><strong>0.1-3</strong> | Loads and Geometry<a class="headerlink" href="#loads-and-geometry" title="Link to this heading">#</a></h2>
-<p>Successive value definitions are formatted as a table. Variable values are
-defined with the define operator. The line tag [T] labels and numbers the
-table.</p>
-<p><strong>Table 3.1</strong>: Define Unit Loads</p>
+<span id="id2"></span><h2><strong>0.1-2</strong> | Loads and Geometry<a class="headerlink" href="#loads-and-geometry" title="Link to this heading">#</a></h2>
+<p>The rv.V() API evaluates rivt values, equations and functions.</p>
+<p>The IS assignment defines variable values with units and formatting.
+Variable naming conventions use an underscore_number (subscript) to
+maintain unique variables. Units with underscore signify denominators. For
+a list of built-ins right click on -&gt; stdunits .</p>
+<p>When variable definitions are grouped they are formatted into a doc table.</p>
+<p><strong>Table 2.1</strong>: Define Unit Loads</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>variable</p></th>
@@ -398,13 +397,9 @@ table.</p>
 </tbody>
 </table>
 </div>
-<p>The VALTABLE command reads variable values from a file in the rvsrc/data
-folder. The description is the table title, followed by the max
-column width.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Table 3.2</strong>: Beam Geometry (beam1.csv)</p>
+<p>This command reads definitions from a file.
+|</p>
+<p><strong>Table 2.2</strong>: Beam Geometrydata/beam1.csv</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>variable</p></th>
@@ -427,34 +422,37 @@ column width.</p>
 </tbody>
 </table>
 </div>
+<p>This command reads and inserts an image.</p>
 <figure class="align-center" id="id7">
 <a class="reference internal image-reference" href="_images/beam1.png"><img alt="_images/beam1.png" src="_images/beam1.png" style="width: 60%;" />
 </a>
 <figcaption>
-<p><span class="caption-text"><strong>Fig. 3.1</strong> - Beam Diagram</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+<p><span class="caption-text"><strong>Fig. 2.1</strong> - Beam Diagram</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p class="align-center"><strong>Uniform Distributed Loads</strong></p>
+<p>The CALC assignment evaluates equations with variables. Formatting
+parameters are similar to definitions.</p>
+<p>Uniform Distributed Loads _[C]</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p><strong>Eq. 3.1:</strong>  Dead load [ASCE7-05 2.3.2]</p>
+<p><strong>Eq. 2.1:</strong>  Dead load [ASCE7-05 2.3.2]</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dl₁ = 1.2⋅(D₄ + spc₁⋅(D₁ + D₂ + D₃))
 
 dl₁ = 3.64 kip_ft     [dl₁] = 53.09 kN_m   | Dead load [ASCE7-05 2.3.2]
 
-spc₁          D₄                  D₃             D₁            D₂
-————————————  ——————————————————  —————————————  ————————————  ————————————
-2.00 ft       3.00 kip_ft         10.00 lbf_ft2  3.80 lbf_ft2  2.10 lbf_ft2
-—————         —————               —————          —————         —————
-beam spacing  fixed machinery DL  partitions DL  joists DL     plywood DL
-————————————  ——————————————————  —————————————  ————————————  ————————————
+D₄                  D₂            D₁            spc₁          D₃
+——————————————————  ————————————  ————————————  ————————————  —————————————
+3.00 kip_ft         2.10 lbf_ft2  3.80 lbf_ft2  2.00 ft       10.00 lbf_ft2
+—————               —————         —————         —————         —————
+fixed machinery DL  plywood DL    joists DL     beam spacing  partitions DL
+——————————————————  ————————————  ————————————  ————————————  —————————————
 </pre></div>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p><strong>Eq. 3.2:</strong>  Live load [ASCE7-05 2.3.2]</p>
+<p><strong>Eq. 2.2:</strong>  Live load [ASCE7-05 2.3.2]</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ll₁ = 1.6⋅L₁⋅spc₁
 
 ll₁ = 0.13 kip_ft     [ll₁] = 1.87 kN_m   | Live load [ASCE7-05 2.3.2]
@@ -470,7 +468,7 @@ ASCE7-O5 LL    beam spacing
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p><strong>Eq. 3.3:</strong>  Total load [ASCE7-05 2.3.2]</p>
+<p><strong>Eq. 2.3:</strong>  Total load [ASCE7-05 2.3.2]</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ω₁ = dl₁ + ll₁
 
 ω₁ = 3.77 kip_ft     [ω₁] = 54.96 kN_m   | Total load [ASCE7-05 2.3.2]
@@ -484,14 +482,19 @@ Live load [ASCE7-05  Dead load [ASCE7-05
 ———————————————————  ———————————————————
 </pre></div>
 </div>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
 </section>
 <hr class="docutils" />
 <section id="beam-response">
-<span id="id4"></span><h2><strong>0.1-4</strong> | Beam Response<a class="headerlink" href="#beam-response" title="Link to this heading">#</a></h2>
-<p>The following lines import the beam geometry from an external file,
-calculate section properties from imported functions and calculate
-the maximum moment, bending stress and mid-span deflection.</p>
-<p><strong>Table 4.1</strong>: Beam functions (sectprop.py)</p>
+<span id="id3"></span><h2><strong>0.1-3</strong> | Beam Response<a class="headerlink" href="#beam-response" title="Link to this heading">#</a></h2>
+<p>The FUNCTION command imports functions from a Python file and generates a
+summary table.  Once imported they may be invoked in EVAL assignments using
+previously defined values as arguments. In this exammple the functions
+calculate section properties, moments and deflections. The function file,
+(or any file), can be opened with alt+p when the cursor is in the file name.</p>
+<p><strong>Table 3.1</strong>: Beam functions (sectprop.py)</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
@@ -499,7 +502,7 @@ the maximum moment, bending stress and mid-span deflection.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>rectsect(b, d)</p></td>
+<tr class="row-even"><td><p>rectmod(b, d)</p></td>
 <td><p>section modulus of rectangle</p></td>
 </tr>
 <tr class="row-odd"><td><p>rectinertia(b, d)</p></td>
@@ -512,35 +515,37 @@ with UDL</p></td>
 </tbody>
 </table>
 </div>
+<p>The EVAL assignment evaluates a function using previously defined variables.
+Formatting parameters are similar to definitions.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p><strong>Eq. 4.2:</strong>  rectangle - S (sectprop.py)</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>section₁ = rectsect(b₁, h₁)
+<p><strong>Eq. 3.2:</strong>  rectangle - S (sectprop.py)</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>modulus₁ = rectmod(b₁, h₁)
 
-section₁ = 540.00 in3     [section₁] = 8849.01 cm3   | rectangle - S (sectprop.py)
+modulus₁ = 540.00 in3     [modulus₁] = 8849.01 cm3   | rectangle - S (sectprop.py)
 
-b₁          h₁
+h₁          b₁
 ——————————  ——————————
-10.00 inch  18.00 inch
+18.00 inch  10.00 inch
 —————       —————
-beam width  beam depth
+beam depth  beam width
 ——————————  ——————————
 </pre></div>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p><strong>Eq. 4.3:</strong>  rectangle - I (sectprop.py)</p>
+<p><strong>Eq. 3.3:</strong>  rectangle - I (sectprop.py)</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>inertia₁ = rectinertia(b₁, h₁)
 
 inertia₁ = 4860.0 in4     [inertia₁] = 202288.5 cm4   | rectangle - I (sectprop.py)
 
-b₁          h₁
+h₁          b₁
 ——————————  ——————————
-10.0 inch   18.0 inch
+18.0 inch   10.0 inch
 —————       —————
-beam width  beam depth
+beam depth  beam width
 ——————————  ——————————
 </pre></div>
 </div>
@@ -554,7 +559,7 @@ beam width  beam depth
 <a class="reference internal image-reference" href="_images/ss-beam2.png"><img alt="_images/ss-beam2.png" src="_images/ss-beam2.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-text"><strong>Fig. 4.1 -</strong> Moment diagram</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+<p><span class="caption-text"><strong>Fig. 3.1 -</strong> Moment diagram</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </td>
@@ -562,7 +567,7 @@ beam width  beam depth
 <a class="reference internal image-reference" href="_images/ss-beam1.png"><img alt="_images/ss-beam1.png" src="_images/ss-beam1.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-text"><strong>Fig. 4.2 -</strong> Deflection diagram</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+<p><span class="caption-text"><strong>Fig. 3.2 -</strong> Deflection diagram</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </td>
@@ -570,20 +575,21 @@ beam width  beam depth
 </tbody>
 </table>
 </div>
-<p><strong>Maximum bending stress formula</strong></p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p><strong>Eq.4.4:</strong></p>
+<p><strong>Eq.3.4:</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>     M₁
 σ₁ = ──
      S₁
 </pre></div>
 </div>
+<p>The following equations calculate, evaluate and compare values.</p>
+<p>Maximum bending _[B]</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p><strong>Eq. 4.4:</strong>  Mid-span UDL moment</p>
+<p><strong>Eq. 3.4:</strong>  Mid-span UDL moment</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>            2
      ω₁⋅spn₁
 m₁ = ────────
@@ -603,14 +609,14 @@ Total load [ASCE7-05  beam span
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p><strong>Eq. 4.5:</strong>  Bending stress</p>
+<p><strong>Eq. 3.5:</strong>  Bending stress</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>         m₁
 fb₁ = ────────
-      section₁
+      modulus₁
 
 fb₁ = 2678.2 lbf_in2     [fb₁] = 18.5 MPA   | Bending stress
 
-m₁                   section₁
+m₁                   modulus₁
 ———————————————————  —————————————
 120.5 ft2·kip_ft     540.0 inch3
 —————                —————
@@ -619,11 +625,14 @@ Mid-span UDL moment  rectangle - S
 ———————————————————  —————————————
 </pre></div>
 </div>
+<p>Comparison assignments evaluate to true or false and provide corresponding
+output text. For the comparison operator help file open [ compare ].</p>
+<p>Check stress ratio _[B]</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
 </div>
-<p><strong>Eq.4.7:</strong> Stress ratio</p>
+<p><strong>Eq.3.7:</strong> Stress ratio</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>▮ fb₁ &lt; Fb₁
 ▮
 ▮ [1] fb₁       [2] Fb₁        ratio [1]/[2]    check    reference
@@ -632,33 +641,51 @@ Mid-span UDL moment  rectangle - S
 ▮ ————————————  —————————————  ———————————————  ———————  ————————————
 </pre></div>
 </div>
+<p>Maximum deflection _[B]</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p><strong>Eq. 4.8:</strong>  mid-span deflection (sectprop.py)</p>
+<p><strong>Eq. 3.8:</strong>  mid-span deflection (sectprop.py)</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>δ₁ = midspan_δ(spn₁, ω₁, E₁, inertia₁)
 
 δ₁ = 0.04 inch     [δ₁] = 1.00 mm   | mid-span deflection (sectprop.py)
 
-E₁                inertia₁       spn₁       ω₁
-————————————————  —————————————  —————————  ————————————————————
-29000.00 kip_in2  4860.00 inch4  16.00 ft   3.77 kip_ft
-—————             —————          —————      —————
-modulus of        rectangle - I  beam span  Total load [ASCE7-05
-elasticity        (sectprop.py)  -          2.3.2]
-————————————————  —————————————  —————————  ————————————————————
+spn₁       ω₁                    inertia₁       E₁
+—————————  ————————————————————  —————————————  ————————————————
+16.00 ft   3.77 kip_ft           4860.00 inch4  29000.00 kip_in2
+—————      —————                 —————          —————
+beam span  Total load [ASCE7-05  rectangle - I  modulus of
+-          2.3.2]                (sectprop.py)  elasticity
+—————————  ————————————————————  —————————————  ————————————————
 </pre></div>
 </div>
+<p>The following rv.R() API is merged. It runs a script from the rvsrc/script
+folder and dynamically generates a plot that is inserted in a merged rv.I()
+IMAGE command. The processing details of rv.R() are determined by the script
+type. The namespace is specified in the comment headers.</p>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="_images/bm_deflect.png"><img alt="_images/bm_deflect.png" src="_images/bm_deflect.png" style="width: 65%;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Fig. 3.1</strong> - Deflection vs. Span</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
 <hr class="docutils" />
+<section id="end-notes">
+<span id="id4"></span><h2><strong>0.1-4</strong> | End Notes<a class="headerlink" href="#end-notes" title="Link to this heading">#</a></h2>
 <blockquote id="id5">
 <div><dl class="simple">
-<dt><a class="reference internal" href="#id1">[0.1.1]</a>-1</dt><dd><p>“Euler–Bernoulli beam theory”, Wikipedia, Wikimedia Foundation. [Online].https://en.wikipedia.org/wiki/Euler_Bernoulli_beam_theory.[Accessed: Jun. 15, 2026].</p>
+<dt><a class="reference internal" href="#id1"><span class="std std-ref">[0.1.1]</span></a>-1</dt><dd><p>“Euler–Bernoulli beam theory”, Wikipedia, Wikimedia Foundation.https://en.wikipedia.org/wiki/Euler_Bernoulli_beam_theory.[Online] [Accessed: Jun. 15, 2026].</p>
 </dd>
 </dl>
 </div></blockquote>
 <blockquote id="id6">
 <div><dl class="simple">
-<dt><a class="reference internal" href="#id2">[0.1.2]</a>-2</dt><dd><p>ASCE/SEI 7-05, Minimum Design Loads for Buildings and Other Structures,American Society of Civil Engineers, 2005.</p>
+<dt><a class="reference internal" href="#id1"><span class="std std-ref">[0.1.1]</span></a>-2</dt><dd><p>ASCE/SEI 7-05, Minimum Design Loads for Buildings and Other Structures,American Society of Civil Engineers, 2005.</p>
 </dd>
 </dl>
 </div></blockquote>
@@ -694,11 +721,11 @@ elasticity        (sectprop.py)  -          2.3.2]
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#"><strong>Example 1 - rivt Doc</strong></a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-loads"><strong>0.1-1</strong> | Summary and Loads</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-combinations"><strong>0.1-2</strong> | Load Combinations</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loads-and-geometry"><strong>0.1-3</strong> | Loads and Geometry</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beam-response"><strong>0.1-4</strong> | Beam Response</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#"><strong>Example 1 - Typical rivt doc</strong></a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#overview-and-load-effects"><strong>0.1-1</strong> | Overview and Load Effects</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loads-and-geometry"><strong>0.1-2</strong> | Loads and Geometry</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beam-response"><strong>0.1-3</strong> | Beam Response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#end-notes"><strong>0.1-4</strong> | End Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -718,8 +745,8 @@ elasticity        (sectprop.py)  -          2.3.2]
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -743,7 +770,7 @@ elasticity        (sectprop.py)  -          2.3.2]
 <!-- _templates/rv-title.html -->
 <div class="footer-item">
     <p class="rvtitle">
-        Example 1 - rivt Doc  &nbsp;&nbsp;  v.1.0.0a17 
+        Example 1 - Typical rivt doc  &nbsp;&nbsp;  v.1.0.0a20 
     </p>
 </div></div>
       
@@ -756,7 +783,7 @@ elasticity        (sectprop.py)  -          2.3.2]
 <!-- _templates/rv-date.html -->
 <div class="footer-item">
     <p class="rvdate">
-        2026-12-09
+        2026-12-30
     </p>
 </div></div>
       

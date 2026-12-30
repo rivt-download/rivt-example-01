@@ -69,7 +69,7 @@ styles:
     strike: false
     textColor: black
     wordWrap: null
-    linkUnderline: false
+    linkUnderline: false; true
     commands: []
   big-text:
     fontSize: 175%

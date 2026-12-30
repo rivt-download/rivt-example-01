@@ -1,10 +1,17 @@
 {
+    "terminal.integrated.env.osx": {
+        "IPYTHONDIR": "${workspaceFolder}/.vscode/ipython"
+    },
+    "terminal.integrated.env.linux": {
+        "IPYTHONDIR": "${workspaceFolder}/.vscode/ipython"
+    },
+    "terminal.integrated.env.windows": {
+        "PATH": "${env:LOCALAPPDATA}\\Python\\pythoncore-3.15-64;${env:LOCALAPPDATA}\\Python\\pythoncore-3.15-64\\Scripts;${env:PATH}",
+        "IPYTHONDIR": "${workspaceFolder}\\.vscode\\ipython"
+    },
     "terminal.integrated.defaultProfile.windows": "Command Prompt",
     "terminal.integrated.persistentSessionReviveProcess": "never",
     "terminal.integrated.enablePersistentSessions": false,
-    "terminal.integrated.env.windows": {
-        "PATH": "${env:LOCALAPPDATA}\\Python\\pythoncore-3.15-64;${env:LOCALAPPDATA}\\Python\\pythoncore-3.15-64\\Scripts;${env:PATH}"
-    },
     "python.terminal.launchArgs": [
         "-m",
         "IPython",
@@ -147,16 +154,6 @@
     "todohighlight.keywordsPattern": "",
     "todohighlight.keywords": [
         {
-            "text": "\n",
-            "color": "#e8c468",
-            "isWholeLine": false,
-        },
-        {
-            "text": "new_unit(",
-            "color": "#4989a2",
-            "isWholeLine": false,
-        },
-        {
             "text": "# %%",
             "color": "#a19e6d",
             "isWholeLine": true,
@@ -167,18 +164,8 @@
             "isWholeLine": true,
         },
         {
-            "text": "[doc]",
-            "color": "#957344",
-            "isWholeLine": true,
-        },
-        {
-            "text": "[layout]",
-            "color": "#957344",
-            "isWholeLine": false,
-        },
-        {
-            "text": "[process]",
-            "color": "#957344",
+            "text": "\n",
+            "color": "#e8c468",
             "isWholeLine": false,
         },
         {
@@ -207,11 +194,6 @@
             "isWholeLine": false,
         },
         {
-            "text": "[[METADATA]]",
-            "color": "#a19e6d",
-            "isWholeLine": false,
-        },
-        {
             "text": "rv.R(",
             "color": "#e8c468",
             "isWholeLine": true,
@@ -233,6 +215,11 @@
         },
         {
             "text": "rv.D(",
+            "color": "#e8c468",
+            "isWholeLine": true,
+        },
+        {
+            "text": "\"\"\")",
             "color": "#e8c468",
             "isWholeLine": true,
         },
@@ -273,11 +260,6 @@
             "color": "#a76145",
         },
         {
-            "text": "\"\"\")",
-            "color": "#e8c468",
-            "isWholeLine": true,
-        },
-        {
             "text": "| IMAGE |",
             "color": "#0f8f69",
         },
@@ -295,10 +277,6 @@
         },
         {
             "text": "| VALTABLE |",
-            "color": "#0f8f69",
-        },
-        {
-            "text": "| VALDATA |",
             "color": "#0f8f69",
         },
         {
@@ -322,8 +300,29 @@
             "color": "#0f8f69",
         },
         {
+            "text": "| ENDNOTES |",
+            "color": "#0f8f69",
+        },
+        {
             "text": "| SHELL |",
             "color": "#0f8f69",
+        },
+        {
+            "text": "| SCRIPT |",
+            "color": "#0f8f69",
+        },
+        {
+            "text": "| ADDRVAL |",
+            "color": "#0f8f69",
+        },
+        {
+            "text": "| ADDVAL |",
+            "color": "#0f8f69",
+        },
+        {
+            "text": "new_unit(",
+            "color": "#4989a2",
+            "isWholeLine": false,
         },
         {
             "text": "_[N]",
@@ -378,53 +377,8 @@
             "color": "#4989a2",
         },
         {
-            "text": "_[[SHELL]]",
-            "color": "#4989a2",
-            "isWholeLine": true,
-        },
-        {
-            "text": "_[[TABLE]]",
-            "color": "#4989a2",
-            "isWholeLine": true,
-        },
-        {
-            "text": "_[[WRITE]]",
-            "color": "#4989a2",
-            "isWholeLine": true,
-        },
-        {
-            "text": "_[[SCRIPT]]",
-            "color": "#4989a2",
-            "isWholeLine": true,
-        },
-        {
-            "text": "_[[TEXT]]",
-            "color": "#4989a2",
-            "isWholeLine": true,
-        },
-        {
-            "text": "_[[PYTHON]]",
-            "color": "#4989a2",
-            "isWholeLine": true,
-        },
-        {
-            "text": "_[[METADATA]]",
-            "color": "#4989a2",
-            "isWholeLine": true,
-        },
-        {
-            "text": "_[[ENDNOTES]]",
-            "color": "#4989a2",
-            "isWholeLine": true,
-        },
-        {
-            "text": "_[[END]]",
-            "color": "#4989a2",
-            "isWholeLine": true,
-        },
-        {
             "text": "##",
-            "color": "darkorange",
+            "color": "#957344",
             "isWholeLine": true,
         },
         {
@@ -436,6 +390,31 @@
             "text": "rv.X(",
             "color": "red",
             "isWholeLine": true,
+        },
+        {
+            "text": "[authors]",
+            "color": "#957344",
+            "isWholeLine": false,
+        },
+        {
+            "text": "[version]",
+            "color": "#957344",
+            "isWholeLine": false,
+        },
+        {
+            "text": "[repo]",
+            "color": "#957344",
+            "isWholeLine": false,
+        },
+        {
+            "text": "[cloud]",
+            "color": "#957344",
+            "isWholeLine": false,
+        },
+        {
+            "text": "[license]",
+            "color": "#957344",
+            "isWholeLine": false,
         },
     ],
     "terminal.integrated.defaultLocation": "view",
