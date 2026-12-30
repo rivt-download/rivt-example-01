@@ -3,7 +3,7 @@
 | rivt | Example 1 - Typical rivt doc | R Holland | v-1.0.0a20 | 2026-12-30 - 03:13AM
 --------------------------------------------------------------------------------
 
-# **0.1-1** | Overview and Load Effects
+## **0.1-1** | Overview and Load Effects
 
 The rv.I() API inserts static resources including text, equations and
 images.
@@ -33,7 +33,7 @@ Load factors are from ASCE 7-05  \`\[0.1.1\]-2\`\_  .
 
 ---
 
-# **0.1-2** | Loads and Geometry
+## **0.1-2** | Loads and Geometry
 
 The rv.V() API evaluates rivt values, equations and functions.
 
